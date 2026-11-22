@@ -244,7 +244,38 @@
       "hero": "",
       "intro": "Design-forward athletic brand experience shaped through structured motion, minimal clarity, and bold visual identity crafted with Fuel®.",
       "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
-      "blocks": []
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 1,
+          "images": [
+            {
+              "src": "images/the-booklet-1-1-ranfad.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "images": [
+            {
+              "src": "",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "columns": 1,
+          "images": [
+            {
+              "src": "",
+              "alt": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "banka-festival",
