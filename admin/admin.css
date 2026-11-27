@@ -138,3 +138,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .main { grid-template-columns: 1fr; }
   .sb { display: none; }
 }
+
+.stl { border-top: 1px solid var(--line); padding: 8px 0; }
+.stl summary { cursor: pointer; padding: 4px 0; }
+.stl[open] summary { margin-bottom: 8px; font-weight: 500; }

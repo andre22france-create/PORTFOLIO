@@ -1,5 +1,5 @@
 // admin.js — editor visuale con anteprima live e pubblicazione su GitHub.
-import { renderPage, slugify, collectImages } from '../assets/render.js';
+import { renderPage, slugify, collectImages, TEXT_STYLES, SECTION_DEFS, sectionList } from '../assets/render.js';
 
 /* ============================================================
    Utilità
@@ -91,7 +91,7 @@ function normalize(c) {
   c.home.aboutRow ||= { left: '', center: '', right: '' };
   c.home.projectsRow ||= { left: '', center: '', right: '' };
   c.portfolio.row ||= { left: '', center: '', right: '' };
-  c.footer ||= {}; c.footer.links ||= [];
+  c.footer ||= {}; c.footer.links ||= []; c.styles ||= {};
   c.projects ||= [];
   for (const p of c.projects) {
     p.blocks ||= []; p.coverFocus ||= { x: 50, y: 50 };
@@ -267,6 +267,50 @@ function listEditor(arr, cols, mkNew, addLabel) {
   return box;
 }
 
+function sectionsEditor(obj, key, defs) {
+  const box = h('div');
+  const draw = () => {
+    const arr = (obj[key] = sectionList(obj[key], defs));
+    const mv = (i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[j], arr[i]] = [arr[i], arr[j]]; changed({ structural: true }); draw(); };
+    box.replaceChildren(...arr.map((s, i) => {
+      const d = defs.find((x) => x.id === s.id);
+      const chk = h('input', { type: 'checkbox', checked: s.show !== false });
+      chk.addEventListener('change', () => { s.show = chk.checked; changed({ structural: true }); });
+      return h('div', { class: 'item-h' },
+        h('label', { class: 'check', style: 'margin:0;flex:1' }, chk, h('span', {}, d.label)),
+        h('button', { class: 'btn btn--sm', type: 'button', disabled: i === 0, onclick: () => mv(i, -1) }, '↑'),
+        h('button', { class: 'btn btn--sm', type: 'button', disabled: i === arr.length - 1, onclick: () => mv(i, 1) }, '↓'));
+    }));
+  };
+  draw();
+  return box;
+}
+
+function styleEditor(c, keys, note) {
+  c.styles ||= {};
+  return group('Stile dei testi (opzionale)',
+    h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, note || 'Lascia vuoto per usare il valore predefinito. Dimensioni in px: i campi “Mobile” valgono sotto gli 810 px di larghezza.'),
+    ...keys.map((k) => {
+      const t = TEXT_STYLES.find((x) => x.key === k);
+      const s = (c.styles[k] ||= {});
+      const num = (lab, prop, ph) => {
+        const i = h('input', { type: 'text', inputmode: 'decimal', value: s[prop] ?? '', placeholder: ph != null ? String(ph) : 'auto' });
+        i.addEventListener('input', () => { if (i.value.trim() === '') delete s[prop]; else s[prop] = i.value; changed(); });
+        return field(lab, i);
+      };
+      const al = h('select', {}, ...[['', 'Predefinito'], ['left', 'Sinistra'], ['center', 'Centro'], ['right', 'Destra'], ['justify', 'Giustificato']].map(([v, l]) => h('option', { value: v }, l)));
+      al.value = s.align || '';
+      al.addEventListener('change', () => { if (al.value) s.align = al.value; else delete s.align; changed(); });
+      return h('details', { class: 'stl' },
+        h('summary', {}, t.label),
+        h('div', { class: 'row2' }, num('Dimensione desktop', 'size', t.d.size), num('Interlinea desktop', 'lh', t.d.lh)),
+        h('div', { class: 'row2' }, num('Dimensione mobile', 'sizeM', t.d.sizeM), num('Interlinea mobile', 'lhM', t.d.lhM)),
+        field('Allineamento', al),
+        t.noSpace ? null : h('div', { class: 'row2' }, num('Spazio sopra', 'mt', ''), num('Spazio sotto', 'mb', '')),
+        h('button', { class: 'btn btn--sm', type: 'button', onclick: () => { delete c.styles[k]; changed({ structural: true }); renderForm(); } }, 'Ripristina predefiniti'));
+    }));
+}
+
 const group = (title, ...kids) => h('div', { class: 'group' }, title ? h('h3', {}, title) : null, ...kids);
 
 /* ============================================================
@@ -284,6 +328,8 @@ function formHome(c) {
       fImage('Foto ritratto', hm, 'portrait', { nameHint: 'portrait' }),
       fText('Testo alternativo della foto', hm, 'portraitAlt'),
       fText('Testo di presentazione', hm, 'aboutText', { area: true, rows: 9, hint: 'Un invio = a capo.' })),
+    group('Ordine delle sezioni', h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Sotto la hero: sposta con le frecce, togli la spunta per nascondere.'), sectionsEditor(hm, 'sections', SECTION_DEFS.home)),
+    styleEditor(c, ['about']),
     group('Sezione progetti',
       fRow('Riga sopra la sezione', hm.projectsRow),
       fText('Titolo gigante', hm, 'projectsHeading'),
@@ -298,6 +344,7 @@ function formPortfolio(c) {
     group('', fText('Titolo gigante nella hero', p, 'title'),
       fImage('Immagine hero', p, 'heroImage', { nameHint: 'portfolio-hero', hint2: 'Se vuota, usa la stessa della home.' }),
       fRow('Riga sopra la griglia', p.row)),
+    styleEditor(c, ['heroTitle']),
   ];
 }
 function formContact(c) {
@@ -305,6 +352,7 @@ function formContact(c) {
   return [
     h('h2', {}, 'Contatti'), h('p', { class: 'sub' }, ''),
     group('', fText('Titolo', k, 'heading'), fImage('Foto ritratto', k, 'portrait', { nameHint: 'contact-portrait' }), fText('Testo alternativo della foto', k, 'portraitAlt')),
+    styleEditor(c, ['contactTitle', 'contactLinks']),
     group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: 'https://… o mailto:…' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
   ];
 }
@@ -319,6 +367,7 @@ function formGlobal(c) {
       h('div', { class: 'field' }, h('span', {}, 'Link del footer'),
         listEditor(c.footer.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVO', href: '/' }), '+ Link')),
       fImage('Linea del percorso (opzionale)', c.footer, 'routeImage', { nameHint: 'route', hint2: 'Carica un SVG o PNG per sostituire la linea di default.' })),
+    styleEditor(c, ['footerLinks']),
   ];
 }
 function formSite(c) {
@@ -393,6 +442,9 @@ function formProject(c, p) {
   };
   drawBlocks();
   el.push(group('Galleria (dall’alto in basso)', h('small', { style: 'display:block;margin-bottom:10px;color:var(--mut)' }, 'Ogni blocco è una riga della pagina: 1 colonna = immagine a tutta larghezza, 2 o 3 colonne = immagini affiancate.'), blocksBox));
+
+  el.push(group('Ordine delle sezioni della pagina', h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Sotto la hero: sposta con le frecce, togli la spunta per nascondere.'), sectionsEditor(p, 'sections', SECTION_DEFS.project)));
+  el.push(styleEditor(c, ['projTitle', 'projIntro', 'projText'], 'Questi stili valgono per tutti i progetti. Lascia vuoto per usare il valore predefinito. I campi “Mobile” valgono sotto gli 810 px.'));
 
   el.push(group('', h('button', {
     class: 'btn btn--danger', type: 'button', onclick: () => {
