@@ -212,7 +212,7 @@ function renderHome(c, path, o) {
 </section>`;
   const projectsHtml = `${row(h.projectsRow)}
 <section class="projects" id="work">
-  ${fit('giant', h.projectsHeading)}
+  ${String(h.projectsHeading || '').trim() ? fit('giant', h.projectsHeading) : ''}
   <div class="plist">${feat.map((p, i) => projectCard(p, i, o, 'wide')).join('')}</div>
   <a class="cta" href="/work/projects/">${fit('cta-in', h.viewAllLabel)}</a>
 </section>`;

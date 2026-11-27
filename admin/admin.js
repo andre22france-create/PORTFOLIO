@@ -332,7 +332,7 @@ function formHome(c) {
     styleEditor(c, ['about']),
     group('Sezione progetti',
       fRow('Riga sopra la sezione', hm.projectsRow),
-      fText('Titolo gigante', hm, 'projectsHeading'),
+      fText('Titolo gigante', hm, 'projectsHeading', { hint: 'Lascia vuoto per non mostrarlo.' }),
       fText('Testo del pulsante finale', hm, 'viewAllLabel'),
       h('small', { style: 'color:var(--mut)' }, 'I progetti mostrati qui si scelgono spuntando “In evidenza nella home” dentro ogni progetto.')),
   ];

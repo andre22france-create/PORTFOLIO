@@ -136,6 +136,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* ---------- Progetti ---------- */
 .projects { padding: 0 var(--gut); }
+.projects > .plist:first-child { margin-top: 5.4vw; } /* senza titolo gigante */
 .plist { display: flex; flex-direction: column; gap: 9vw; }
 .pcard { display: block; background: #fff; }
 /* le prime tre card si impilano con 40px di scarto (come su Framer) */
@@ -293,6 +294,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .about-arrow { display: none; }
   .about-text { grid-column: 1; }
   .giant { margin: 44px 0 26px; }
+  .projects > .plist:first-child { margin-top: 26px; }
   .plist { gap: 44px; }
   .pcard--wide .pimg { aspect-ratio: 1.5 / 1; }
   .pcap { --cap-x: 50% !important; margin-top: 8px; }
