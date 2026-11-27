@@ -291,7 +291,6 @@ ${renderBlocks(p, o)}
   const main = `
 <section class="phero" data-theme="dark">
   ${hero}
-  <div class="plusgrid" data-grid aria-hidden="true"></div>
   ${header(c, path)}
   <h1 class="phero-title" data-ap="ptitle2">${esc(p.title)}</h1>
 </section>
