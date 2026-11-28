@@ -214,7 +214,7 @@ function renderHome(c, path, o) {
 <section class="projects" id="work">
   ${String(h.projectsHeading || '').trim() ? fit('giant', h.projectsHeading) : ''}
   <div class="plist">${feat.map((p, i) => projectCard(p, i, o, 'wide')).join('')}</div>
-  <a class="cta" href="/work/projects/">${fit('cta-in', h.viewAllLabel)}</a>
+  <a class="cta" href="/work/projects/"><span class="cta-in">${esc(h.viewAllLabel)}</span></a>
 </section>`;
   const main = `
 <section class="hero" data-theme="blue">
@@ -286,7 +286,7 @@ function renderProject(c, path, o, p) {
     gallery: `<section class="pblocks">
 ${renderBlocks(p, o)}
 </section>`,
-    explore: `<a class="explore cta" href="/work/projects/#work">${fit('explore-in', p.exploreLabel)}</a>`,
+    explore: `<a class="explore cta" href="/work/projects/#work"><span class="cta-in">${esc(p.exploreLabel)}</span></a>`,
   };
   const main = `
 <section class="phero" data-theme="dark">

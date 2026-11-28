@@ -163,15 +163,17 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
    Testo Apfel Grotezk Regular, letter-spacing 0, line-height 1.2, scalato per riempire la larghezza.
    Su touch lo stato "premuto" (:active) mostra la versione bianca. */
 .cta {
-  display: block; margin: 4.8vw 0 6.8vw;
-  background-color: var(--blue); color: #fff; border: 6px solid var(--blue); border-radius: var(--radius);
-  padding: max(0px, calc(.25vw - 2px)) calc(2.5% - 2px); /* bordo 6px: il testo resta nella stessa posizione */
+  --cta-fs: 2.9vw;
+  display: flex; align-items: center; justify-content: flex-end; margin: 4.8vw 0 6.8vw;
+  height: calc(var(--cta-fs) * 1.2); padding: 0 calc(var(--cta-fs) * .12);
+  font-size: var(--cta-fs); line-height: 1; letter-spacing: 0; white-space: nowrap;
+  background-color: var(--blue); color: #fff; border: 6px solid var(--blue); border-radius: 0;
   transition: background-color .4s cubic-bezier(.3, .9, .4, 1.1), color .4s cubic-bezier(.3, .9, .4, 1.1);
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none;
 }
 @media (hover: hover) { .cta:hover { background-color: rgba(0, 40, 215, 0); color: var(--blue); } }
 .cta:active { background-color: rgba(0, 40, 215, 0); color: var(--blue); }
-.cta .cta-in { line-height: 1.2; letter-spacing: 0; }
+.cta .cta-in { display: block; }
 
 /* ---------- Portfolio (griglia) ---------- */
 .projects--grid { padding-top: 5.4vw; padding-bottom: 9vw; }
@@ -204,7 +206,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .gal img { width: 100%; height: auto; }
 .ptext { font-size: clamp(14px, 1.25vw, 22px); line-height: 1.2; max-width: 52ch; padding: 2vw 0; }
 .explore { margin: 5.5vw var(--gut) 6vw; }
-.explore .explore-in { line-height: 1.2; letter-spacing: 0; }
 
 /* ---------- Contatti ---------- */
 .page-contact { background: var(--blue); }
@@ -298,7 +299,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .plist { gap: 44px; }
   .pcard--wide .pimg { aspect-ratio: 1.5 / 1; }
   .pcap { --cap-x: 50% !important; margin-top: 8px; }
-  .cta { margin: 28px 0 40px; padding: 2px calc(2.5% - 2px); }
+  .cta { --cta-fs: 6vw; height: calc(var(--cta-fs) * 1.7); border-width: 4px; margin: 28px 0 40px; }
   .pgrid { grid-template-columns: 1fr; row-gap: 36px; }
   .projects--grid { padding-top: 28px; padding-bottom: 60px; }
   .pintro { padding-top: 36px; }
