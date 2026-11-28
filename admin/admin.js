@@ -1,5 +1,5 @@
 // admin.js — editor visuale con anteprima live e pubblicazione su GitHub.
-import { renderPage, slugify, collectImages, TEXT_STYLES, SECTION_DEFS, sectionList } from '../assets/render.js';
+import { renderPage, slugify, collectImages, TEXT_STYLES, SECTION_DEFS, sectionList, THEME_KEYS, themeColor } from '../assets/render.js';
 
 /* ============================================================
    Utilità
@@ -91,7 +91,7 @@ function normalize(c) {
   c.home.aboutRow ||= { left: '', center: '', right: '' };
   c.home.projectsRow ||= { left: '', center: '', right: '' };
   c.portfolio.row ||= { left: '', center: '', right: '' };
-  c.footer ||= {}; c.footer.links ||= []; c.styles ||= {};
+  c.footer ||= {}; c.footer.links ||= []; c.styles ||= {}; c.theme ||= {};
   c.projects ||= [];
   for (const p of c.projects) {
     p.blocks ||= []; p.coverFocus ||= { x: 50, y: 50 };
@@ -286,6 +286,28 @@ function sectionsEditor(obj, key, defs) {
   return box;
 }
 
+function themeEditor(c) {
+  c.theme ||= {};
+  const isHex = (v) => /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(String(v || '').trim());
+  const six = (v) => (/^#[0-9a-f]{6}$/i.test(v) ? v : /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.test(v) ? '#' + v.slice(1).split('').map((x) => x + x).join('') : null);
+  const rows = THEME_KEYS.map((k) => {
+    const cur = themeColor(c, k.key);
+    const col = h('input', { type: 'color', value: six(cur) || k.def, style: 'width:44px;height:34px;padding:2px;flex:none' });
+    const txt = h('input', { type: 'text', value: c.theme[k.key] || '', placeholder: k.def, style: 'max-width:120px' });
+    col.addEventListener('input', () => { c.theme[k.key] = col.value; txt.value = col.value; changed(); });
+    txt.addEventListener('input', () => {
+      const v = txt.value.trim();
+      if (!v) { delete c.theme[k.key]; col.value = k.def; changed(); return; }
+      if (isHex(v)) { c.theme[k.key] = v; const s6 = six(v); if (s6) col.value = s6; changed(); }
+    });
+    return h('div', { class: 'field' }, h('span', {}, k.label), h('div', { style: 'display:flex;gap:8px;align-items:center' }, col, txt));
+  });
+  return group('Colori del sito',
+    h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Valgono per tutte le pagine. Scrivi un codice esadecimale (es. #0028d7) o scegli dal selettore. Vuoto = colore predefinito. Il fondo scuro della hero dei progetti non cambia.'),
+    ...rows,
+    h('button', { class: 'btn btn--sm', type: 'button', onclick: () => { c.theme = {}; changed({ structural: true }); renderForm(); } }, 'Ripristina i colori originali'));
+}
+
 function styleEditor(c, keys, note) {
   c.styles ||= {};
   return group('Stile dei testi (opzionale)',
@@ -367,6 +389,7 @@ function formGlobal(c) {
       h('div', { class: 'field' }, h('span', {}, 'Link del footer'),
         listEditor(c.footer.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVO', href: '/' }), '+ Link')),
       fImage('Linea del percorso (opzionale)', c.footer, 'routeImage', { nameHint: 'route', hint2: 'Carica un SVG o PNG per sostituire la linea di default.' })),
+    themeEditor(c),
     styleEditor(c, ['footerLinks']),
   ];
 }

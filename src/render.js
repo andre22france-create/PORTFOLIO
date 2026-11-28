@@ -46,8 +46,23 @@ export const TEXT_STYLES = [
   { key: 'footerLinks', label: 'Link del footer', sel: '.ftr-links', d: {} },
 ];
 
+// Colori globali (c.theme): testi pagina, sfondo pagina, sfondo header/footer, testi header/footer.
+export const THEME_KEYS = [
+  { key: 'text', css: '--text', def: '#0028d7', label: 'Testi sulla pagina' },
+  { key: 'page', css: '--bg-page', def: '#ffffff', label: 'Sfondo della pagina' },
+  { key: 'head', css: '--bg-head', def: '#0028d7', label: 'Sfondo di header e footer' },
+  { key: 'headText', css: '--text-head', def: '#ffffff', label: 'Testi su header e footer' },
+];
+const HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+export const themeColor = (c, key) => {
+  const t = THEME_KEYS.find((k) => k.key === key);
+  const v = c && c.theme && c.theme[key];
+  return typeof v === 'string' && HEX.test(v.trim()) ? v.trim() : t.def;
+};
+
 export function userCss(c) {
   const st = (c && c.styles) || {};
+  const theme = THEME_KEYS.filter((k) => c && c.theme && HEX.test(String(c.theme[k.key] || '').trim())).map((k) => `${k.css}:${String(c.theme[k.key]).trim()}`).join(';');
   const num = (v, min, max) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) && n >= min && n <= max ? n : null; };
   let all = '', dsk = '', mob = '';
   for (const t of TEXT_STYLES) {
@@ -69,7 +84,7 @@ export function userCss(c) {
     if (d.length) dsk += `${t.sel}{${d.join(';')}}`;
     if (m.length) mob += `${t.sel}{${m.join(';')}}`;
   }
-  return all + (dsk ? `@media (min-width:810px){${dsk}}` : '') + (mob ? `@media (max-width:809.98px){${mob}}` : '');
+  return (theme ? `:root{${theme}}` : '') + all + (dsk ? `@media (min-width:810px){${dsk}}` : '') + (mob ? `@media (max-width:809.98px){${mob}}` : '');
 }
 
 // Sezioni riordinabili / nascondibili dall'editor.
@@ -171,7 +186,7 @@ ${og ? `<meta property="og:image" content="${esc(abs(og))}"><meta name="twitter:
 <link rel="icon" type="image/png" href="${esc(o.asset('favicon/favicon-light.png'))}" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="${esc(o.asset('favicon/favicon-dark.png'))}" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="${esc(o.asset('favicon/apple-touch-icon.png'))}">
-<meta name="theme-color" content="#0028D7">
+<meta name="theme-color" content="${themeColor(c, 'head')}">
 <link rel="preload" href="${esc(o.asset('fonts/ApfelGrotezk-Regular.woff2'))}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${esc(o.asset('assets/site.css'))}">
 ${userCss(c) ? `<style id="user-styles">${userCss(c)}</style>` : ''}
