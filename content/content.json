@@ -45,7 +45,17 @@
       "right": "© 2026"
     },
     "projectsHeading": "",
-    "viewAllLabel": "VIEW ALL PROJECTS→"
+    "viewAllLabel": "VIEW ALL PROJECTS →",
+    "sections": [
+      {
+        "id": "about",
+        "show": true
+      },
+      {
+        "id": "projects",
+        "show": true
+      }
+    ]
   },
   "portfolio": {
     "title": "PROJECTS",
@@ -105,7 +115,7 @@
       },
       "hero": "",
       "intro": "Velorun is a running footwear brand inspired by the values of technique, passion, speed, and performance. In this project, I worked on the logo, visual identity, and several brand applications, aiming to build a coherent and functional system. The design focuses on clarity and energy, translating the essence of running into a simple and contemporary visual language.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
       "blocks": [
         {
           "type": "images",
@@ -185,6 +195,20 @@
             }
           ]
         }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
       ]
     },
     {
@@ -201,7 +225,7 @@
       },
       "hero": "",
       "intro": "Altum is an independent magazine focused on mountain culture and outdoor exploration. The name, derived from Latin, reflects both height and depth–key themes of the project. I worked on both the editorial and visual aspects, developing sample articles and a cover design conceived as a flexible system, adaptable across different issues while maintaining a consistent and recognizable identity.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
       "blocks": [
         {
           "type": "images",
@@ -223,6 +247,20 @@
             }
           ]
         }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
       ]
     },
     {
@@ -239,7 +277,7 @@
       },
       "hero": "",
       "intro": "Design-forward athletic brand experience shaped through structured motion, minimal clarity, and bold visual identity crafted with Fuel®.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
       "blocks": [
         {
           "type": "images",
@@ -271,6 +309,20 @@
             }
           ]
         }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
       ]
     },
     {
@@ -287,7 +339,7 @@
       },
       "hero": "",
       "intro": "Banka.Festival is an electroclash music event set in Lido di Venezia. For this branding exercise, I developed the visual identity and a series of posters, exploring a bold and energetic visual language. The project focuses on creating a strong and recognizable system that reflects the atmosphere and rhythm of the festival.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
       "blocks": [
         {
           "type": "images",
@@ -339,6 +391,20 @@
             }
           ]
         }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
       ]
     },
     {
@@ -355,7 +421,7 @@
       },
       "hero": "",
       "intro": "Modulo is a geometric sans-serif typeface developed as a type design exercise. Built on a square module, it explores consistency and proportion through simple shapes, resulting in a clean and functional visual system.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
       "blocks": [
         {
           "type": "images",
@@ -405,6 +471,20 @@
             }
           ]
         }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
       ]
     },
     {
@@ -421,8 +501,31 @@
       },
       "hero": "",
       "intro": "Project description to be added.",
-      "exploreLabel": "→EXPLORE ANOTHER PROJECTS←",
-      "blocks": []
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
+      "blocks": [],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
+      ]
     }
-  ]
+  ],
+  "styles": {
+    "about": {},
+    "heroTitle": {},
+    "projTitle": {},
+    "projIntro": {},
+    "projText": {},
+    "footerLinks": {}
+  },
+  "theme": {}
 }
