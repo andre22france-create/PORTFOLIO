@@ -41,8 +41,8 @@ export const TEXT_STYLES = [
   { key: 'projTitle', label: 'Titolo del progetto (in cima)', sel: '.phero-title', d: {}, noSpace: true },
   { key: 'projIntro', label: 'Testo introduttivo del progetto', sel: '.pintro p', d: { size: 36, lh: 38, sizeM: 26, lhM: 28 } },
   { key: 'projText', label: 'Blocchi di testo del progetto', sel: '.ptext', d: {} },
-  { key: 'contactTitle', label: 'Titolo della pagina Contatti', sel: '.contact-r h1', d: {} },
-  { key: 'contactLinks', label: 'Link della pagina Contatti', sel: '.contact-r li', d: {} },
+  { key: 'contactTitle', label: 'Titolo della pagina Contatti', sel: '.contact-r h1', d: { size: 16, lh: 20.2, sizeM: 16, lhM: 20.2 } },
+  { key: 'contactLinks', label: 'Link della pagina Contatti', sel: '.contact-r li', d: { size: 16, lh: 20.2, sizeM: 16, lhM: 20.2 } },
   { key: 'footerLinks', label: 'Link del footer', sel: '.ftr-links', d: {} },
 ];
 
@@ -327,7 +327,7 @@ function renderContact(c, path, o) {
   const main = `
 <section class="contact" data-theme="blue">
   ${header(c, path)}
-  <figure class="portrait portrait--contact" data-ap="cimg">${pic(k.portrait, k.portraitAlt, o, { ph: '4/5', phClass: 'ph--blue' })}</figure>
+  <figure class="portrait portrait--contact" data-ap="cimg">${pic(k.portrait, k.portraitAlt, o, { ph: '3/4', phClass: 'ph--blue' })}</figure>
   <div class="contact-r">
     <h1 data-ap="ctitle">${esc(k.heading)}</h1>
     <ul>${links}</ul>
