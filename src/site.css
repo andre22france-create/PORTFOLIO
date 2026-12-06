@@ -229,7 +229,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .ar { display: inline-block; margin-right: .22em; }
 
 /* ---------- Footer ---------- */
-.ftr { position: relative; z-index: 2; background-color: var(--bg-head); color: var(--text-head); padding: 3vw var(--gut) var(--gut); }
+.ftr { position: relative; z-index: 2; background-color: var(--bg-head); color: var(--text-head); padding: 5.5vw var(--gut) var(--gut); }
 .ftr > *:not(.plusgrid) { position: relative; z-index: 2; }
 .ftr-mid { display: grid; grid-template-columns: 70% 1fr; grid-template-areas: "route links" "copy scale"; align-items: start; row-gap: 3.4vw; }
 .route { grid-area: route; width: 100%; height: auto; fill: var(--text-head); display: block; }
@@ -314,7 +314,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .explore { margin: 36px var(--gut) 44px; }
   .contact { grid-template-columns: 1fr; row-gap: 28px; padding: 80px var(--gut) 60px; }
   .contact-r { grid-column: 1; }
-  .ftr { padding-top: 28px; }
+  .ftr { padding-top: 48px; }
   .ftr-mid { grid-template-columns: 1fr; grid-template-areas: "links" "route" "copy" "scale"; row-gap: 18px; }
   .ftr-copy { justify-self: end; }
   .scale { width: 65%; }
