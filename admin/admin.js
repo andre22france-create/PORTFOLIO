@@ -384,7 +384,7 @@ function formGlobal(c) {
     group('Header', fText('Nome in alto a sinistra', c.site, 'name'),
       h('div', { class: 'field' }, h('span', {}, 'Menu (testo · numero · link)'),
         listEditor(c.nav, [{ key: 'label', ph: 'Testo' }, { key: 'number', ph: '01' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVA', number: '03', href: '/' }), '+ Voce di menu'))),
-    group('Footer', fText('Scritta gigante', c.footer, 'wordmark'),
+    group('Footer',
       fText('Copyright', c.footer, 'copyright'),
       h('div', { class: 'field' }, h('span', {}, 'Link del footer'),
         listEditor(c.footer.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVO', href: '/' }), '+ Link')),

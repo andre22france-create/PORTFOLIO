@@ -157,7 +157,6 @@ function footer(c, o) {
   const links = (f.links || []).map((l) => `<a href="${esc(l.href)}"${linkAttrs(l.href)}><span class="ar">↘︎</span>${esc(l.label)}</a>`).join('');
   return `<footer class="ftr" data-theme="blue">
   <div class="plusgrid" data-grid aria-hidden="true"></div>
-  <a class="ftr-home" href="/" aria-label="Home">${fit('ftr-word', f.wordmark || c.site.name)}</a>
   <div class="ftr-mid">${route}<nav class="ftr-links" aria-label="Footer">${links}</nav><div class="ftr-copy">${esc(f.copyright)}</div>${scale}</div>
 </footer>`;
 }

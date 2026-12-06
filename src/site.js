@@ -27,7 +27,7 @@
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // 2) Griglia di "+" interattiva (stessa logica del componente Framer)
-  var SP = 60, RADIUS = 150, MAXO = 1, BASE = 0.15, DARKEN = 0.3;
+  var SP = 60, RADIUS = 150, MAXO = 1, BASE = 0.15, FOOT_BASE = 0.4, DARKEN = 0.3;
   var PATH = 'M3.25 0H4.75V3.25H8V4.75H4.75V8H3.25V4.75H0V3.25H3.25Z';
   var NS = 'http://www.w3.org/2000/svg';
   var grids = [];
@@ -49,7 +49,9 @@
         cells.push({ el: svg, x: x, y: y });
       }
       host.appendChild(frag);
-      grids.push({ host: host, cells: cells });
+      var base = host.closest && host.closest('.ftr') ? FOOT_BASE : BASE;  // nel footer i crocini sono più visibili
+      if (base !== BASE) for (var k = 0; k < cells.length; k++) cells[k].el.style.opacity = base;
+      grids.push({ host: host, cells: cells, base: base });
     }
   }
   var mx = null, my = null, mraf;
@@ -57,12 +59,12 @@
     mraf = 0;
     if (mx === null) return;
     for (var g = 0; g < grids.length; g++) {
-      var rc = grids[g].host.getBoundingClientRect(), px = mx - rc.left, py = my - rc.top, cells = grids[g].cells;
+      var rc = grids[g].host.getBoundingClientRect(), px = mx - rc.left, py = my - rc.top, cells = grids[g].cells, base = grids[g].base;
       for (var i = 0; i < cells.length; i++) {
-        var dx = cells[i].x - px, dy = cells[i].y - py, d = Math.sqrt(dx * dx + dy * dy), o = BASE;
+        var dx = cells[i].x - px, dy = cells[i].y - py, d = Math.sqrt(dx * dx + dy * dy), o = base;
         if (d <= RADIUS) {
-          var r = Math.max(BASE, (1 - d / RADIUS) * MAXO);
-          o = r > BASE ? r + ((r - BASE) / (1 - BASE)) * DARKEN : r;
+          var r = Math.max(base, (1 - d / RADIUS) * MAXO);
+          o = r > base ? r + ((r - base) / (1 - base)) * DARKEN : r;
         }
         cells[i].el.style.opacity = Math.min(1, o).toFixed(3);
       }
