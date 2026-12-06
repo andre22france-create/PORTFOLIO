@@ -86,8 +86,12 @@
     ]
   },
   "footer": {
-    "wordmark": "ANDREA FRANCESCHETTO.PORTFOLIO",
+    "wordmark": "",
     "links": [
+      {
+        "label": "HOME",
+        "href": "/"
+      },
       {
         "label": "PROJECTS",
         "href": "/work/projects/"
