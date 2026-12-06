@@ -268,48 +268,6 @@
       ]
     },
     {
-      "slug": "the-booklet",
-      "title": "THE BOOKLET",
-      "category": "Editorial design",
-      "year": "2026",
-      "featured": true,
-      "cover": "images/the-booklet-cover-bhjx0e.jpg",
-      "coverAlt": "Hand holding a vintage light meter",
-      "coverFocus": {
-        "x": 50,
-        "y": 50
-      },
-      "hero": "images/the-booklet-hero-z8yyr4.jpg",
-      "intro": "The Booklet is an editorial project that combines technical research with a personal exploration of an object I feel deeply connected to: a light meter that once belonged to my great-grandfather. The publication explores the instrument’s history and functioning alongside a collection of archival photographs of Venice taken by him, bringing together photography, memory and personal heritage.",
-      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
-      "blocks": [
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-1-1-28c6zp.png",
-              "alt": ""
-            }
-          ]
-        }
-      ],
-      "sections": [
-        {
-          "id": "intro",
-          "show": true
-        },
-        {
-          "id": "gallery",
-          "show": true
-        },
-        {
-          "id": "explore",
-          "show": true
-        }
-      ]
-    },
-    {
       "slug": "banka-festival",
       "title": "BANKA FESTIVAL",
       "category": "Branding",
@@ -451,6 +409,48 @@
             },
             {
               "src": "images/modulo-font-4-3-eu1nqd.jpg",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "show": true
+        },
+        {
+          "id": "gallery",
+          "show": true
+        },
+        {
+          "id": "explore",
+          "show": true
+        }
+      ]
+    },
+    {
+      "slug": "the-booklet",
+      "title": "THE BOOKLET",
+      "category": "Editorial design",
+      "year": "2026",
+      "featured": true,
+      "cover": "images/the-booklet-cover-bhjx0e.jpg",
+      "coverAlt": "Hand holding a vintage light meter",
+      "coverFocus": {
+        "x": 50,
+        "y": 50
+      },
+      "hero": "images/the-booklet-hero-z8yyr4.jpg",
+      "intro": "The Booklet is an editorial project that combines technical research with a personal exploration of an object I feel deeply connected to: a light meter that once belonged to my great-grandfather. The publication explores the instrument’s history and functioning alongside a collection of archival photographs of Venice taken by him, bringing together photography, memory and personal heritage.",
+      "exploreLabel": "EXPLORE ANOTHER PROJECTS →",
+      "blocks": [
+        {
+          "type": "images",
+          "columns": 1,
+          "images": [
+            {
+              "src": "images/the-booklet-1-1-28c6zp.png",
               "alt": ""
             }
           ]
