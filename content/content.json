@@ -272,7 +272,7 @@
       "title": "THE BOOKLET",
       "category": "Editorial design",
       "year": "2026",
-      "featured": false,
+      "featured": true,
       "cover": "images/the-booklet-cover-6h5bvs.png",
       "coverAlt": "Hand holding a vintage light meter",
       "coverFocus": {
@@ -288,67 +288,7 @@
           "columns": 1,
           "images": [
             {
-              "src": "images/the-booklet-1-1-amy9cs.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-2-1-tamz0l.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-3-1-bcgs6n.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-4-1-hhl5jm.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-5-1-hzxinw.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-6-1-pxhxp5.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "columns": 1,
-          "images": [
-            {
-              "src": "images/the-booklet-7-1-w5s0f9.png",
+              "src": "images/the-booklet-1-1-28c6zp.png",
               "alt": ""
             }
           ]
