@@ -434,7 +434,7 @@
       "title": "THE BOOKLET",
       "category": "Editorial design",
       "year": "2026",
-      "featured": true,
+      "featured": false,
       "cover": "images/the-booklet-cover-bhjx0e.jpg",
       "coverAlt": "Hand holding a vintage light meter",
       "coverFocus": {
