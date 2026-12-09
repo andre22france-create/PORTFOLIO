@@ -233,6 +233,20 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .contact-r li { font-size: 16px; line-height: 20.2px; }
 .contact-r li + li { margin-top: 8px; }
 .contact-r a:hover { opacity: .75; }
+.contact-r .ix { display: inline-block; min-width: 2.6em; opacity: .6; }
+/* desktop: le tre voci sono sparse sulla griglia, ognuna con la sua lettera (A) (B) (C), come in un indice */
+@media (min-width: 810px) {
+  .contact-r--idx { grid-column: 2 / 4; align-self: stretch; position: relative; margin-left: calc(56.7vw - 22.5vw - var(--gut) * 2); pointer-events: none; }
+  .contact-r--idx ul { position: relative; height: 100%; }
+  .contact-r--idx li { position: absolute; left: var(--x, 0); top: var(--y, 0); margin: 0 !important; white-space: nowrap; pointer-events: auto; }
+  .contact-r--idx li:nth-child(1) { --x: 14.2vw; --y: 0; }
+  .contact-r--idx li:nth-child(2) { --x: 0; --y: 8.5vw; }
+  .contact-r--idx li:nth-child(3) { --x: 21vw; --y: 17vw; }
+  .contact-r--idx li:nth-child(4) { --x: 6vw; --y: 24vw; }
+  .contact-r--idx li:nth-child(5) { --x: 24vw; --y: 29vw; }
+  .contact-r--idx .ar { display: none; }
+  .contact-r--idx a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+}
 .ar { display: inline-block; margin-right: .22em; }
 
 /* ---------- Footer ---------- */
