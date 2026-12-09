@@ -175,7 +175,7 @@ function header(c, path, o) {
   const nav = (c.nav || [])
     .map((n) => {
       const cur = n.href !== '/' && path === n.href ? ' aria-current="page"' : '';
-      return `<a href="${esc(o.href(n.href))}"${cur}${n.href === '/contact/' ? ' data-ap="navlast"' : ''}><span class="lbl">${esc(n.label)}</span>${n.number ? `<sup>${esc(n.number)}</sup>` : ''}</a>`;
+      return `<a href="${esc(o.href(n.href))}"${cur}><span class="lbl">${esc(n.label)}</span>${n.number ? `<sup>${esc(n.number)}</sup>` : ''}</a>`;
     })
     .join('');
   return `<header class="hdr" data-ap="hdr"><a class="hdr-name" href="${esc(o.href('/'))}">${esc(c.site.name)}</a><div class="hdr-r"><nav class="hdr-nav" aria-label="${esc(o.t.main)}">${nav}</nav>${langSwitch(path, o)}</div></header>`;

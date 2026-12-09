@@ -260,7 +260,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   --ease-b: cubic-bezier(.44, 0, .34, .98);
 }
 @keyframes ap-y-100 { from { opacity: .001; transform: translateY(-100px); } }
-@keyframes ap-y-10n { from { opacity: .001; transform: translateY(-10px); } }
 @keyframes ap-y-10 { from { opacity: .001; transform: translateY(10px); } }
 @keyframes ap-y-20 { from { opacity: .001; transform: translateY(20px); } }
 @keyframes ap-y-20o { from { transform: translateY(20px); } }
@@ -271,7 +270,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @keyframes ap-y-70c { from { opacity: .001; transform: translateY(calc(-50% + 70px)); } to { opacity: 1; transform: translateY(-50%); } }
 
 [data-ap="hdr"] { animation: ap-y-100 1.28s var(--spring) .3s both; }
-[data-ap="navlast"] { animation: ap-y-10n .5s var(--ease-b) .7s both; }
 [data-ap="bg"] { animation: ap-zoom 1s var(--ease-a) 0s both; }
 [data-ap="foot"] { animation: ap-fade 1.28s var(--spring) .5s both; }
 [data-ap="ptitle"] { animation: ap-y-20 1.28s var(--spring) .2s both; }
