@@ -289,11 +289,12 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 /* ---------- Responsive ---------- */
 @media (max-width: 809.98px) {
   :root { --u: 8.2vw; --fs-name: 15px; --fs-nav: 13px; --fs-row: 12px; --fs-cap: 10px; --fs-about: 15px; --fs-intro: 26px; --fs-ftr-link: 17px; --fs-contact-h: 34px; --fs-contact-l: 20px; --fs-hero-title: 17vw; --fs-project-title: 11vw; --gut: 14px; }
-  .hdr { flex-direction: column; gap: 12px; }
+  .hdr { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 12px 10px; }
   .hdr-name { white-space: nowrap; }
-  .hdr-r { gap: 22px; }
-  .hdr-nav { gap: 22px; padding-top: 0; }
-  .hdr-lang { padding-top: 0; }
+  .hdr-r { display: contents; } /* nome e lingua sulla prima riga (lingua a destra), menu sulla seconda */
+  .hdr-name { order: 1; }
+  .hdr-lang { order: 2; margin-left: auto; padding-top: 0; }
+  .hdr-nav { order: 3; flex: 0 0 100%; gap: 22px; padding-top: 0; }
   .hero-foot { display: none; }
   .hero-scale { width: calc((100% - 2 * var(--gut)) * .65); }
   .hero--page .hero-scale { display: none; } /* si sovrapporrebbe al titolo */
