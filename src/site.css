@@ -225,7 +225,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 .contact > *:not(.plusgrid):not(.hdr) { position: relative; z-index: 2; }
 .ph--blue { background: rgba(255, 255, 255, .08) !important; color: #fff !important; }
-.contact-r { grid-column: 3; }
+/* come in home: il titolo sta nella colonna centrale, nella posizione della freccia della presentazione; i contatti nella colonna destra */
+.contact-h { grid-column: 2; grid-row: 1; margin-left: calc(56.7vw - 22.5vw - var(--gut) * 2); font-weight: 400; font-size: 16px; line-height: 20.2px; }
+.contact-r { grid-column: 3; grid-row: 1; }
 /* stessa dimensione del testo di presentazione in home (Framer Body 1: 16px / 20.2) */
 .contact-r h1 { font-weight: 400; font-size: 16px; line-height: 20.2px; margin-bottom: 20px; }
 .contact-r li { font-size: 16px; line-height: 20.2px; }
@@ -319,7 +321,8 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   .gal--2, .gal--3 { grid-template-columns: 1fr; }
   .explore { margin: 36px var(--gut) 44px; }
   .contact { grid-template-columns: 1fr; row-gap: 28px; padding: 80px var(--gut) 60px; }
-  .contact-r { grid-column: 1; }
+  .contact-h { grid-column: 1; grid-row: auto; margin-left: 0; margin-bottom: -8px; }
+  .contact-r { grid-column: 1; grid-row: auto; }
   .ftr { padding-top: 48px; }
   .ftr-mid { grid-template-columns: 1fr; grid-template-areas: "links" "route" "copy" "scale"; row-gap: 18px; }
   .ftr-copy { justify-self: end; }
