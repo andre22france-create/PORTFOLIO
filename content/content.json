@@ -13,19 +13,26 @@
     "projectRow": {
       "left": "(01)",
       "center": "(Read More)",
-      "right": "© 2026"
-    }
+      "right": "© 2026",
+      "center_it": "(Leggi di più)"
+    },
+    "jobTitle_it": "Graphic Designer",
+    "city_it": "Treviso",
+    "title_it": "Andrea Franceschetto — Graphic Designer e Portfolio",
+    "description_it": "Andrea Franceschetto è un graphic designer di Treviso specializzato in branding, grafica editoriale, tipografia e comunicazione visiva."
   },
   "nav": [
     {
       "label": "PROJECTS",
       "number": "01",
-      "href": "/work/projects/"
+      "href": "/work/projects/",
+      "label_it": "PROGETTI"
     },
     {
       "label": "CONTACT",
       "number": "02",
-      "href": "/contact/"
+      "href": "/contact/",
+      "label_it": "CONTATTI"
     }
   ],
   "home": {
@@ -42,7 +49,8 @@
     "projectsRow": {
       "left": "(02)",
       "center": "(Projects)",
-      "right": "© 2026"
+      "right": "© 2026",
+      "center_it": "(Progetti)"
     },
     "projectsHeading": "",
     "viewAllLabel": "VIEW ALL PROJECTS →",
@@ -55,7 +63,10 @@
         "id": "projects",
         "show": true
       }
-    ]
+    ],
+    "portraitAlt_it": "Ritratto di Andrea Franceschetto",
+    "aboutText_it": "Mi chiamo Andrea e sono un graphic designer di Treviso. Sono curioso per natura, sempre pronto a mettermi alla prova e a esplorare nuove direzioni creative. La passione per il cinema, la musica e la vita all’aria aperta influenza profondamente il modo in cui affronto il design e osservo il mondo che mi circonda.\nCredo nel valore del lavoro di squadra e nella ricerca costante di nuove esperienze, perché mi aiutano a crescere sia a livello personale che professionale.",
+    "viewAllLabel_it": "VEDI TUTTI I PROGETTI →"
   },
   "portfolio": {
     "title": "PROJECTS",
@@ -63,8 +74,10 @@
     "row": {
       "left": "(01)",
       "center": "(Projects)",
-      "right": "© 2026"
-    }
+      "right": "© 2026",
+      "center_it": "(Progetti)"
+    },
+    "title_it": "PROGETTI"
   },
   "contact": {
     "heading": "GET IN TOUCH:",
@@ -83,22 +96,27 @@
         "label": "CV",
         "href": "https://drive.google.com/file/d/1e7nLAiSBdof-nHzHK1qLr2tbT3TsOp0n/view?usp=drive_link"
       }
-    ]
+    ],
+    "heading_it": "CONTATTAMI:",
+    "portraitAlt_it": "Ritratto di Andrea Franceschetto"
   },
   "footer": {
     "wordmark": "",
     "links": [
       {
         "label": "HOME",
-        "href": "/"
+        "href": "/",
+        "label_it": "HOME"
       },
       {
         "label": "PROJECTS",
-        "href": "/work/projects/"
+        "href": "/work/projects/",
+        "label_it": "PROGETTI"
       },
       {
         "label": "CONTACT",
-        "href": "/contact/"
+        "href": "/contact/",
+        "label_it": "CONTATTI"
       }
     ],
     "copyright": "© 2026",
@@ -127,7 +145,8 @@
           "images": [
             {
               "src": "images/velorun-1-1-six53y.png",
-              "alt": "Velorun logo construction grid"
+              "alt": "Velorun logo construction grid",
+              "alt_it": "Griglia di costruzione del logo Velorun"
             }
           ]
         },
@@ -137,7 +156,8 @@
           "images": [
             {
               "src": "images/velorun-2-1-w8u14i.jpg",
-              "alt": "Velorun posters on a wall"
+              "alt": "Velorun posters on a wall",
+              "alt_it": "Poster Velorun su un muro"
             }
           ]
         },
@@ -147,7 +167,8 @@
           "images": [
             {
               "src": "images/velorun-3-1-y3g80u.jpg",
-              "alt": "Velorun shopping bag"
+              "alt": "Velorun shopping bag",
+              "alt_it": "Shopper Velorun"
             }
           ]
         },
@@ -157,7 +178,8 @@
           "images": [
             {
               "src": "images/velorun-4-1-5jnkkb.jpg",
-              "alt": "Velorun shoe box"
+              "alt": "Velorun shoe box",
+              "alt_it": "Scatola per scarpe Velorun"
             }
           ]
         },
@@ -167,7 +189,8 @@
           "images": [
             {
               "src": "images/velorun-5-1-cf85z5.jpg",
-              "alt": "Velorun magazine spread"
+              "alt": "Velorun magazine spread",
+              "alt_it": "Doppia pagina di rivista Velorun"
             }
           ]
         },
@@ -177,15 +200,18 @@
           "images": [
             {
               "src": "images/velorun-6-1-bozlt1.jpg",
-              "alt": "Velorun tank top"
+              "alt": "Velorun tank top",
+              "alt_it": "Canotta Velorun"
             },
             {
               "src": "images/velorun-6-2-c2jgtp.jpg",
-              "alt": "Velorun gloves"
+              "alt": "Velorun gloves",
+              "alt_it": "Guanti Velorun"
             },
             {
               "src": "images/velorun-6-3-oxw0lg.jpg",
-              "alt": "Velorun shorts"
+              "alt": "Velorun shorts",
+              "alt_it": "Pantaloncini Velorun"
             }
           ]
         },
@@ -195,7 +221,8 @@
           "images": [
             {
               "src": "images/velorun-7-1-iqaijt.jpg",
-              "alt": "Velorun Instagram profile mockup"
+              "alt": "Velorun Instagram profile mockup",
+              "alt_it": "Mockup del profilo Instagram di Velorun"
             }
           ]
         }
@@ -213,7 +240,11 @@
           "id": "explore",
           "show": true
         }
-      ]
+      ],
+      "category_it": "Branding",
+      "coverAlt_it": "Runner in movimento in un bosco",
+      "intro_it": "Velorun è un marchio di calzature da running ispirato ai valori di tecnica, passione, velocità e performance. In questo progetto ho lavorato sul logo, sull’identità visiva e su diverse applicazioni del brand, con l’obiettivo di costruire un sistema coerente e funzionale. Il design punta su chiarezza ed energia, traducendo l’essenza della corsa in un linguaggio visivo semplice e contemporaneo.",
+      "exploreLabel_it": "ESPLORA UN ALTRO PROGETTO →"
     },
     {
       "slug": "altum-magazine",
@@ -237,7 +268,8 @@
           "images": [
             {
               "src": "images/altum-magazine-1-1-s8tiwe.jpg",
-              "alt": "Altum magazine cover"
+              "alt": "Altum magazine cover",
+              "alt_it": "Copertina di Altum Magazine"
             }
           ]
         },
@@ -247,7 +279,8 @@
           "images": [
             {
               "src": "images/altum-magazine-2-1-31lfuf.jpg",
-              "alt": "Altum magazine full layout"
+              "alt": "Altum magazine full layout",
+              "alt_it": "Impaginato completo di Altum Magazine"
             }
           ]
         }
@@ -265,7 +298,11 @@
           "id": "explore",
           "show": true
         }
-      ]
+      ],
+      "category_it": "Grafica editoriale",
+      "coverAlt_it": "Copertina di Altum Magazine su griglia nera",
+      "intro_it": "Altum è una rivista indipendente dedicata alla cultura di montagna e all’esplorazione outdoor. Il nome, di derivazione latina, richiama sia l’altezza sia la profondità, temi centrali del progetto. Ho curato sia gli aspetti editoriali sia quelli visivi, sviluppando articoli di esempio e una copertina pensata come sistema flessibile, adattabile ai diversi numeri e capace di mantenere un’identità coerente e riconoscibile.",
+      "exploreLabel_it": "ESPLORA UN ALTRO PROGETTO →"
     },
     {
       "slug": "banka-festival",
@@ -289,7 +326,8 @@
           "images": [
             {
               "src": "images/banka-festival-1-1-ut4adm.jpg",
-              "alt": "Banka Festival visual 1"
+              "alt": "Banka Festival visual 1",
+              "alt_it": "Visual Banka Festival 1"
             }
           ]
         },
@@ -299,7 +337,8 @@
           "images": [
             {
               "src": "images/banka-festival-2-1-mgante.jpg",
-              "alt": "Banka Festival visual 2"
+              "alt": "Banka Festival visual 2",
+              "alt_it": "Visual Banka Festival 2"
             }
           ]
         },
@@ -309,7 +348,8 @@
           "images": [
             {
               "src": "images/banka-festival-3-1-2f9h2y.jpg",
-              "alt": "Banka Festival visual 3"
+              "alt": "Banka Festival visual 3",
+              "alt_it": "Visual Banka Festival 3"
             }
           ]
         },
@@ -319,7 +359,8 @@
           "images": [
             {
               "src": "images/banka-festival-4-1-wzxxdc.jpg",
-              "alt": "Banka Festival visual 4"
+              "alt": "Banka Festival visual 4",
+              "alt_it": "Visual Banka Festival 4"
             }
           ]
         },
@@ -329,7 +370,8 @@
           "images": [
             {
               "src": "images/banka-festival-5-1-hgkhu0.jpg",
-              "alt": "Banka Festival visual 5"
+              "alt": "Banka Festival visual 5",
+              "alt_it": "Visual Banka Festival 5"
             }
           ]
         }
@@ -347,7 +389,11 @@
           "id": "explore",
           "show": true
         }
-      ]
+      ],
+      "category_it": "Branding",
+      "coverAlt_it": "Primo piano di un soffione in toni di blu e arancione",
+      "intro_it": "Banka.Festival è un evento di musica electroclash ambientato al Lido di Venezia. Per questo esercizio di branding ho sviluppato l’identità visiva e una serie di poster, esplorando un linguaggio visivo audace ed energico. Il progetto punta a creare un sistema forte e riconoscibile, che rifletta l’atmosfera e il ritmo del festival.",
+      "exploreLabel_it": "ESPLORA UN ALTRO PROGETTO →"
     },
     {
       "slug": "modulo-font",
@@ -427,7 +473,11 @@
           "id": "explore",
           "show": true
         }
-      ]
+      ],
+      "category_it": "Type design",
+      "coverAlt_it": "Lettere incise su un frammento di pietra",
+      "intro_it": "Modulo è un carattere sans-serif geometrico sviluppato come esercizio di type design. Costruito su un modulo quadrato, esplora coerenza e proporzione attraverso forme semplici, dando vita a un sistema visivo pulito e funzionale.",
+      "exploreLabel_it": "ESPLORA UN ALTRO PROGETTO →"
     },
     {
       "slug": "the-booklet",
@@ -469,7 +519,11 @@
           "id": "explore",
           "show": true
         }
-      ]
+      ],
+      "category_it": "Grafica editoriale",
+      "coverAlt_it": "Mano che regge un esposimetro vintage",
+      "intro_it": "The Booklet è un progetto editoriale che unisce ricerca tecnica e un’esplorazione personale di un oggetto a cui mi sento profondamente legato: un esposimetro appartenuto al mio bisnonno. La pubblicazione ripercorre la storia e il funzionamento dello strumento insieme a una raccolta di fotografie d’archivio di Venezia scattate da lui, intrecciando fotografia, memoria e patrimonio personale.",
+      "exploreLabel_it": "ESPLORA UN ALTRO PROGETTO →"
     }
   ],
   "styles": {

@@ -142,3 +142,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stl { border-top: 1px solid var(--line); padding: 8px 0; }
 .stl summary { cursor: pointer; padding: 4px 0; }
 .stl[open] summary { margin-bottom: 8px; font-weight: 500; }
+
+.lang-t { font-size: 12px; color: var(--mut); }
+.langnote { background: #eef2ff; border: 1px solid #c9d3ff; color: #1a2a8a; border-radius: 8px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 14px; line-height: 1.4; }
+.field small { white-space: pre-wrap; }

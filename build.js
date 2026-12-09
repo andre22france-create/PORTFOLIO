@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, listRoutes, esc } from './src/render.js';
+import { renderPage, listRoutes, esc, LANGS, langPrefix } from './src/render.js';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
@@ -35,11 +35,14 @@ fs.copyFileSync(rd('content/content.json'), path.join(dist, 'content/content.jso
 
 // --- pagine
 const routes = listRoutes(content);
-for (const r of routes) {
-  const html = renderPage(content, r.path);
-  const out = r.path === '/' ? path.join(dist, 'index.html') : path.join(dist, r.path, 'index.html');
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
+for (const lang of LANGS) {
+  for (const r of routes) {
+    const full = langPrefix(lang) + r.path; // EN: /work/… · IT: /it/work/…
+    const html = renderPage(content, full);
+    const out = full === '/' ? path.join(dist, 'index.html') : path.join(dist, full, 'index.html');
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+  }
 }
 fs.writeFileSync(path.join(dist, '404.html'), renderPage(content, '/__404__'));
 
@@ -63,17 +66,20 @@ if (!fs.existsSync(rd('fonts/ApfelGrotezk-Regular.woff2'))) warnings.push('Font 
 // --- sitemap, robots, headers
 const base = (content.site.url || '').replace(/\/+$/, '');
 if (base) {
-  const urls = routes.map((r) => `  <url><loc>${esc(base + r.path)}</loc></url>`).join('\n');
-  fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  const urls = LANGS.flatMap((lang) => routes.map((r) => {
+    const loc = base + langPrefix(lang) + r.path;
+    return `  <url><loc>${esc(loc)}</loc><xhtml:link rel="alternate" hreflang="en" href="${esc(base + r.path)}"/><xhtml:link rel="alternate" hreflang="it" href="${esc(base + '/it' + r.path)}"/></url>`;
+  })).join('\n');
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${base}/sitemap.xml\n`);
 } else {
   fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n`);
   warnings.push('content.site.url è vuoto: canonical, sitemap e anteprime social sono disattivati finché non scrivi il dominio (Editor → Sito → "Indirizzo del sito").');
 }
 // vecchi indirizzi /work/portfolio/... → /work/projects/...
-fs.writeFileSync(path.join(dist, '_redirects'), '/work/portfolio /work/projects/ 301\n/work/portfolio/ /work/projects/ 301\n/work/portfolio/* /work/projects/:splat 301\n');
+fs.writeFileSync(path.join(dist, '_redirects'), '/work/portfolio /work/projects/ 301\n/work/portfolio/ /work/projects/ 301\n/work/portfolio/* /work/projects/:splat 301\n/it/work/portfolio /it/work/projects/ 301\n/it/work/portfolio/ /it/work/projects/ 301\n/it/work/portfolio/* /it/work/projects/:splat 301\n');
 fs.writeFileSync(path.join(dist, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n/content/*\n  Cache-Control: no-store\n/images/*\n  Cache-Control: public, max-age=86400\n/fonts/*\n  Cache-Control: public, max-age=31536000\n/favicon/*\n  Cache-Control: public, max-age=86400\n`);
 
-console.log(`Build ok: ${routes.length} pagine → dist/`);
+console.log(`Build ok: ${routes.length * LANGS.length} pagine (${LANGS.join(' + ')}) → dist/`);
 console.log(`Immagini ancora da inserire: ${empty}`);
 for (const w of warnings) console.log('⚠ ' + w);

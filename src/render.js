@@ -101,6 +101,35 @@ export function sectionList(saved, defs) {
   return out;
 }
 
+// ---------- Lingue ----------
+// Il sito è in inglese (base) e in italiano (/it/…). Ogni testo traducibile ha un campo gemello con suffisso "_it"
+// (es. intro / intro_it). Se il campo _it è vuoto, in italiano si vede il testo inglese.
+export const LANGS = ['en', 'it'];
+export const UI = {
+  en: { projects: 'Projects', contact: 'Contact', notFound: 'Not found', imgToAdd: 'Image to add', main: 'Main', footer: 'Footer', lang: 'Language' },
+  it: { projects: 'Progetti', contact: 'Contatti', notFound: 'Non trovata', imgToAdd: 'Immagine da aggiungere', main: 'Principale', footer: 'Footer', lang: 'Lingua' },
+};
+export const langPrefix = (lang) => (lang === 'it' ? '/it' : '');
+export function localize(c, lang) {
+  if (lang !== 'it') return c;
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const o = {};
+      for (const [k, val] of Object.entries(v)) if (!k.endsWith('_it')) o[k] = walk(val);
+      for (const [k, val] of Object.entries(v)) if (k.endsWith('_it') && typeof val === 'string' && val.trim() !== '') o[k.slice(0, -3)] = val;
+      return o;
+    }
+    return v;
+  };
+  return walk(c);
+}
+const mkHref = (lang) => (h) => {
+  h = String(h ?? '');
+  if (lang !== 'it' || !h.startsWith('/') || h.startsWith('//') || h === '/it' || h.startsWith('/it/')) return h;
+  return '/it' + h;
+};
+
 export function listRoutes(c) {
   return [
     { path: '/', kind: 'home' },
@@ -111,7 +140,9 @@ export function listRoutes(c) {
 }
 
 function norm(o = {}) {
+  const lang = o.lang === 'it' ? 'it' : 'en';
   return {
+    lang, t: UI[lang], href: mkHref(lang),
     asset: o.asset || ((p) => '/' + p), // css, js, font
     img: o.img || ((p) => '/' + p), // immagini dei contenuti
     preview: !!o.preview,
@@ -123,7 +154,7 @@ const isExternal = (h) => /^https?:\/\//i.test(h || '');
 const linkAttrs = (h) => (isExternal(h) ? ' target="_blank" rel="noopener"' : '');
 
 function pic(src, alt, o, { ph = '16/9', style = '', eager = false, phClass = '' } = {}) {
-  if (!src) return `<div class="ph ${phClass}" style="aspect-ratio:${ph}"><span>Image to add</span></div>`;
+  if (!src) return `<div class="ph ${phClass}" style="aspect-ratio:${ph}"><span>${esc(o.t.imgToAdd)}</span></div>`;
   return `<img src="${esc(o.img(src))}" alt="${esc(alt || '')}" ${eager ? 'fetchpriority="high"' : o.preview ? 'loading="eager"' : 'loading="lazy"'} decoding="async"${style ? ` style="${style}"` : ''}>`;
 }
 
@@ -134,14 +165,20 @@ function row(r = {}, { dia = true, ap = false } = {}) {
 }
 
 
-function header(c, path) {
+function langSwitch(path, o) {
+  const p = path === '/404' || !path ? '/' : path;
+  const a = (l) => `<a href="${esc(langPrefix(l) + p)}" hreflang="${l}" lang="${l}"${o.lang === l ? ' aria-current="true" class="on"' : ''}>${l.toUpperCase()}</a>`;
+  return `<div class="hdr-lang" role="group" aria-label="${esc(o.t.lang)}">${a('it')}<span class="sep" aria-hidden="true">|</span>${a('en')}</div>`;
+}
+
+function header(c, path, o) {
   const nav = (c.nav || [])
     .map((n) => {
       const cur = n.href !== '/' && path === n.href ? ' aria-current="page"' : '';
-      return `<a href="${esc(n.href)}"${cur}${n.href === '/contact/' ? ' data-ap="navlast"' : ''}><span class="lbl">${esc(n.label)}</span>${n.number ? `<sup>${esc(n.number)}</sup>` : ''}</a>`;
+      return `<a href="${esc(o.href(n.href))}"${cur}${n.href === '/contact/' ? ' data-ap="navlast"' : ''}><span class="lbl">${esc(n.label)}</span>${n.number ? `<sup>${esc(n.number)}</sup>` : ''}</a>`;
     })
     .join('');
-  return `<header class="hdr" data-ap="hdr"><a class="hdr-name" href="/">${esc(c.site.name)}</a><nav class="hdr-nav" aria-label="Main">${nav}</nav></header>`;
+  return `<header class="hdr" data-ap="hdr"><a class="hdr-name" href="${esc(o.href('/'))}">${esc(c.site.name)}</a><div class="hdr-r"><nav class="hdr-nav" aria-label="${esc(o.t.main)}">${nav}</nav>${langSwitch(path, o)}</div></header>`;
 }
 
 function scaleSvg(cls, extra = '') {
@@ -154,21 +191,26 @@ function footer(c, o) {
     ? `<img class="route" src="${esc(o.img(f.routeImage))}" alt="" loading="lazy">`
     : `<svg class="route" viewBox="${ROUTE.viewBox}" aria-hidden="true"><path d="${ROUTE.d}"/></svg>`;
   const scale = scaleSvg('scale');
-  const links = (f.links || []).map((l) => `<a href="${esc(l.href)}"${linkAttrs(l.href)}><span class="ar">↘︎</span>${esc(l.label)}</a>`).join('');
+  const links = (f.links || []).map((l) => `<a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">↘︎</span>${esc(l.label)}</a>`).join('');
   return `<footer class="ftr" data-theme="blue">
   <div class="plusgrid" data-grid aria-hidden="true"></div>
-  <div class="ftr-mid">${route}<nav class="ftr-links" aria-label="Footer">${links}</nav><div class="ftr-copy">${esc(f.copyright)}</div>${scale}</div>
+  <div class="ftr-mid">${route}<nav class="ftr-links" aria-label="${esc(o.t.footer)}">${links}</nav><div class="ftr-copy">${esc(f.copyright)}</div>${scale}</div>
 </footer>`;
 }
 
 function layout(c, path, o, { title, description, ogImage, bodyClass, main, jsonld }) {
   const s = c.site;
   const url = s.url ? s.url.replace(/\/+$/, '') : '';
-  const canon = url ? `<link rel="canonical" href="${esc(url + path)}"><meta property="og:url" content="${esc(url + path)}">` : '';
+  const pfx = langPrefix(o.lang);
+  const canon = url && path !== '/404'
+    ? `<link rel="canonical" href="${esc(url + pfx + path)}"><meta property="og:url" content="${esc(url + pfx + path)}">
+<link rel="alternate" hreflang="en" href="${esc(url + path)}"><link rel="alternate" hreflang="it" href="${esc(url + '/it' + path)}"><link rel="alternate" hreflang="x-default" href="${esc(url + path)}">
+<meta property="og:locale" content="${o.lang === 'it' ? 'it_IT' : 'en_US'}"><meta property="og:locale:alternate" content="${o.lang === 'it' ? 'en_US' : 'it_IT'}">`
+    : '';
   const abs = (p) => (p ? (url ? url + '/' + p : o.img(p)) : '');
   const og = ogImage || s.ogImage;
   return `<!doctype html>
-<html lang="${esc(s.lang || 'en')}">
+<html lang="${o.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -205,7 +247,7 @@ ${footer(c, o)}
 function projectCard(p, i, o, variant) {
   const f = p.coverFocus || { x: 50, y: 50 };
   const style = `object-position:${Number(f.x ?? 50)}% ${Number(f.y ?? 50)}%`;
-  return `<a class="pcard pcard--${variant}" style="--si:${i}" href="/work/projects/${esc(p.slug)}/">
+  return `<a class="pcard pcard--${variant}" style="--si:${i}" href="${esc(o.href('/work/projects/' + p.slug + '/'))}">
   <div class="pimg">${pic(p.cover, p.coverAlt || p.title, o, { ph: variant === 'wide' ? '2.8/1' : '1.4/1', style })}</div>
   <div class="pcap"><span class="pc-i">(${pad2(i + 1)})</span><span class="pc-t"><b>${esc(p.title)}</b><em>${esc(p.category)}</em></span><span class="pc-y">© ${esc(p.year)}</span></div>
 </a>`;
@@ -228,14 +270,14 @@ function renderHome(c, path, o) {
 <section class="projects" id="work">
   ${String(h.projectsHeading || '').trim() ? fit('giant', h.projectsHeading) : ''}
   <div class="plist">${feat.map((p, i) => projectCard(p, i, o, 'wide')).join('')}</div>
-  <a class="cta" href="/work/projects/"><span class="cta-in">${esc(h.viewAllLabel)}</span></a>
+  <a class="cta" href="${esc(o.href('/work/projects/'))}"><span class="cta-in">${esc(h.viewAllLabel)}</span></a>
 </section>`;
   const main = `
 <section class="hero" data-theme="blue">
   <h1 class="sr-only">${esc(c.site.author)} — ${esc(c.site.jobTitle || 'Graphic Designer')}, ${esc(c.site.city || '')}</h1>
   ${hero}
   <div class="plusgrid" data-grid aria-hidden="true"></div>
-  ${header(c, path)}
+  ${header(c, path, o)}
   <div class="hero-foot" data-ap="foot">${esc(h.heroNote)}</div>
   ${scaleSvg('hero-scale', ' data-ap="foot"')}
 </section>
@@ -246,7 +288,8 @@ ${sectionList(h.sections, SECTION_DEFS.home).filter((x) => x.show).map((x) => (x
   const sameAs = ((c.contact && c.contact.links) || []).map((l) => l.href).filter((h) => /linkedin\.com|instagram\.com|behance\.net|github\.com/.test(h));
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Person', name: s.author, jobTitle: s.jobTitle,
-    ...(s.url ? { url: s.url } : {}),
+    ...(s.url ? { url: s.url + (o.lang === 'it' ? '/it/' : '') } : {}),
+    inLanguage: o.lang,
     ...(sameAs.length ? { sameAs } : {}),
     address: { '@type': 'PostalAddress', addressLocality: s.city, addressCountry: s.country },
   };
@@ -261,7 +304,7 @@ function renderPortfolio(c, path, o) {
 <section class="hero hero--page" data-theme="blue">
   ${hero}
   <div class="plusgrid" data-grid aria-hidden="true"></div>
-  ${header(c, path)}
+  ${header(c, path, o)}
   <h1 class="hero-title" data-ap="ptitle">${esc(p.title)}</h1>
   ${scaleSvg('hero-scale', ' data-ap="foot"')}
 </section>
@@ -272,7 +315,7 @@ ${row(p.row, { ap: true })}
 </section>
 </div>`;
   return layout(c, path, o, {
-    title: `Projects — ${c.site.author}`, description: c.site.description, bodyClass: 'page-portfolio', main,
+    title: `${o.t.projects} — ${c.site.author}`, description: c.site.description, bodyClass: 'page-portfolio', main,
   });
 }
 
@@ -300,12 +343,12 @@ function renderProject(c, path, o, p) {
     gallery: `<section class="pblocks">
 ${renderBlocks(p, o)}
 </section>`,
-    explore: `<a class="explore cta" href="/work/projects/#work"><span class="cta-in">${esc(p.exploreLabel)}</span></a>`,
+    explore: `<a class="explore cta" href="${esc(o.href('/work/projects/#work'))}"><span class="cta-in">${esc(p.exploreLabel)}</span></a>`,
   };
   const main = `
 <section class="phero" data-theme="dark">
   ${hero}
-  ${header(c, path)}
+  ${header(c, path, o)}
   <h1 class="phero-title" data-ap="ptitle2">${esc(p.title)}</h1>
 </section>
 <div class="curtain">
@@ -321,11 +364,11 @@ ${sectionList(p.sections, SECTION_DEFS.project).filter((x) => x.show).map((x) =>
 function renderContact(c, path, o) {
   const k = c.contact;
   const links = (k.links || [])
-    .map((l) => `<li><a href="${esc(l.href)}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a></li>`)
+    .map((l) => `<li><a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a></li>`)
     .join('');
   const main = `
 <section class="contact" data-theme="blue">
-  ${header(c, path)}
+  ${header(c, path, o)}
   <figure class="portrait portrait--contact" data-ap="cimg">${pic(k.portrait, k.portraitAlt, o, { ph: '3/4', phClass: 'ph--blue' })}</figure>
   <div class="contact-r">
     <h1 data-ap="ctitle">${esc(k.heading)}</h1>
@@ -333,18 +376,21 @@ function renderContact(c, path, o) {
   </div>
 </section>`;
   return layout(c, path, o, {
-    title: `Contact — ${c.site.author}`, description: c.site.description, bodyClass: 'page-contact', main,
+    title: `${o.t.contact} — ${c.site.author}`, description: c.site.description, bodyClass: 'page-contact', main,
   });
 }
 
 function render404(c, o) {
-  const main = `<section class="contact" data-theme="blue">${header(c, '/404')}<div class="contact-r" style="grid-column:1/-1"><h1>PAGE NOT FOUND</h1><ul><li><a href="/"><span class="ar">→</span>Back to home</a></li></ul></div></section>`;
+  const main = `<section class="contact" data-theme="blue">${header(c, '/404', o)}<div class="contact-r" style="grid-column:1/-1"><h1>PAGE NOT FOUND<br>PAGINA NON TROVATA</h1><ul><li><a href="/"><span class="ar">→</span>Back to home</a></li><li><a href="/it/"><span class="ar">→</span>Torna alla home</a></li></ul></div></section>`;
   return layout(c, '/404', o, { title: `Not found — ${c.site.author}`, description: c.site.description, bodyClass: 'page-contact', main });
 }
 
-export function renderPage(content, path, opts) {
-  const o = norm(opts);
-  const c = content;
+export function renderPage(content, path, opts = {}) {
+  let lang = opts.lang === 'it' ? 'it' : 'en';
+  const m0 = String(path || '/').match(/^\/it(\/.*)?$/);
+  if (m0) { lang = 'it'; path = m0[1] || '/'; }
+  const o = norm({ ...opts, lang });
+  const c = localize(content, lang);
   if (path === '/' || path === '') return renderHome(c, '/', o);
   if (path === '/work/projects/') return renderPortfolio(c, path, o);
   if (path === '/contact/') return renderContact(c, path, o);

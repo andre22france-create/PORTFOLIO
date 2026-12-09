@@ -45,7 +45,11 @@ const S = {
   hist: [],
   histI: -1,
   device: 'desktop',
+  lang: 'en', // lingua dei testi che si stanno modificando: 'en' (base) | 'it' (campi gemelli *_it)
 };
+const isIT = () => S.lang === 'it';
+const EN = (fn) => (isIT() ? null : fn()); // blocco mostrato solo in modalità EN (immagini, struttura, stili…)
+const LK = (k) => (isIT() ? k + '_it' : k); // chiave del campo nella lingua corrente
 
 const CFG_KEY = 'af-editor-github';
 const getCfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch { return null; } };
@@ -191,22 +195,29 @@ const fmtSize = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 
 function field(label, input, hint) {
   return h('label', { class: 'field' }, h('span', {}, label), input, hint ? h('small', {}, hint) : null);
 }
-function fText(label, obj, key, { area = false, hint, rows, onInput } = {}) {
+function fText(label, obj, key, { area = false, hint, rows, onInput, tr = true } = {}) {
+  if (isIT() && !tr) return null; // campo non traducibile (nomi, anno, indirizzi…)
+  const k = LK(key);
+  const ref = isIT() ? String(obj[key] ?? '') : '';
+  const ph = isIT() ? { placeholder: ref } : {};
   const el = area
-    ? h('textarea', { rows: rows || 5 }, obj[key] ?? '')
-    : h('input', { type: 'text', value: obj[key] ?? '' });
-  el.addEventListener('input', () => { obj[key] = el.value; changed(); onInput && onInput(); });
-  return field(label, el, hint);
+    ? h('textarea', { rows: rows || 5, ...ph }, obj[k] ?? '')
+    : h('input', { type: 'text', value: obj[k] ?? '', ...ph });
+  el.addEventListener('input', () => { obj[k] = el.value; changed(); onInput && onInput(); });
+  const note = isIT() ? (ref ? 'EN: ' + (ref.length > 160 ? ref.slice(0, 160) + '…' : ref) : hint) : hint;
+  return field(label, el, note);
 }
 function fCheck(label, obj, key) {
+  if (isIT()) return null;
   const el = h('input', { type: 'checkbox', checked: !!obj[key] });
   el.addEventListener('change', () => { obj[key] = el.checked; changed({ structural: true }); renderSidebar(); });
   return h('label', { class: 'check' }, el, h('span', {}, label));
 }
 function fRow(label, obj) {
   const mk = (k, ph) => {
-    const i = h('input', { type: 'text', value: obj[k] ?? '', placeholder: ph });
-    i.addEventListener('input', () => { obj[k] = i.value; changed(); });
+    const kk = LK(k);
+    const i = h('input', { type: 'text', value: obj[kk] ?? '', placeholder: isIT() ? (obj[k] ?? '') : ph });
+    i.addEventListener('input', () => { obj[kk] = i.value; changed(); });
     return i;
   };
   return h('div', { class: 'field' }, h('span', {}, label), h('div', { class: 'row3' }, mk('left', 'Sinistra'), mk('center', 'Centro'), mk('right', 'Destra')));
@@ -242,26 +253,27 @@ function imgSlot(obj, key, { hint, nameHint, onChange } = {}) {
   draw();
   return wrap;
 }
-const fImage = (label, obj, key, opts) => h('div', { class: 'field' }, h('span', {}, label), imgSlot(obj, key, opts), opts?.hint2 ? h('small', {}, opts.hint2) : null);
+const fImage = (label, obj, key, opts) => isIT() ? null : h('div', { class: 'field' }, h('span', {}, label), imgSlot(obj, key, opts), opts?.hint2 ? h('small', {}, opts.hint2) : null);
 
 function listEditor(arr, cols, mkNew, addLabel) {
   const box = h('div');
   const draw = () => {
+    const cs = isIT() ? cols.filter((c) => c.tr) : cols; // in italiano solo i testi
     box.replaceChildren(
       ...arr.map((it, i) =>
         h('div', { class: 'item' },
-          h('div', { class: 'mini c' + cols.length, style: cols.length === 3 ? '' : '' },
-            ...cols.map((c) => {
-              const inp = h('input', { type: 'text', value: it[c.key] ?? '', placeholder: c.ph || '' });
-              inp.addEventListener('input', () => { it[c.key] = inp.value; changed(); });
-              return inp;
-            })),
-          h('div', { class: 'addrow', style: 'margin-top:6px' },
+          h('div', { class: 'mini c' + cs.length }, ...cs.map((c) => {
+            const k = isIT() ? c.key + '_it' : c.key;
+            const inp = h('input', { type: 'text', value: it[k] ?? '', placeholder: isIT() ? (it[c.key] ?? '') : (c.ph || '') });
+            inp.addEventListener('input', () => { it[k] = inp.value; changed(); });
+            return inp;
+          })),
+          isIT() ? null : h('div', { class: 'addrow', style: 'margin-top:6px' },
             h('button', { class: 'btn btn--sm', type: 'button', disabled: i === 0, onclick: () => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; changed({ structural: true }); draw(); } }, '↑'),
             h('button', { class: 'btn btn--sm', type: 'button', disabled: i === arr.length - 1, onclick: () => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; changed({ structural: true }); draw(); } }, '↓'),
             h('button', { class: 'btn btn--sm btn--danger', type: 'button', onclick: () => { arr.splice(i, 1); changed({ structural: true }); draw(); } }, 'Elimina')),
         )),
-      h('button', { class: 'btn btn--sm', type: 'button', onclick: () => { arr.push(mkNew()); changed({ structural: true }); draw(); } }, addLabel || '+ Aggiungi'));
+      isIT() ? null : h('button', { class: 'btn btn--sm', type: 'button', onclick: () => { arr.push(mkNew()); changed({ structural: true }); draw(); } }, addLabel || '+ Aggiungi'));
   };
   draw();
   return box;
@@ -333,7 +345,11 @@ function styleEditor(c, keys, note) {
     }));
 }
 
-const group = (title, ...kids) => h('div', { class: 'group' }, title ? h('h3', {}, title) : null, ...kids);
+const group = (title, ...kids) => {
+  const k = kids.flat().filter((x) => x != null && x !== false);
+  if (isIT() && !k.length) return null; // in italiano i gruppi senza testi non si mostrano
+  return h('div', { class: 'group' }, title ? h('h3', {}, title) : null, ...k);
+};
 
 /* ============================================================
    Form per ogni sezione
@@ -350,13 +366,13 @@ function formHome(c) {
       fImage('Foto ritratto', hm, 'portrait', { nameHint: 'portrait' }),
       fText('Testo alternativo della foto', hm, 'portraitAlt'),
       fText('Testo di presentazione', hm, 'aboutText', { area: true, rows: 9, hint: 'Un invio = a capo.' })),
-    group('Ordine delle sezioni', h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Sotto la hero: sposta con le frecce, togli la spunta per nascondere.'), sectionsEditor(hm, 'sections', SECTION_DEFS.home)),
-    styleEditor(c, ['about']),
+    EN(() => group('Ordine delle sezioni', h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Sotto la hero: sposta con le frecce, togli la spunta per nascondere.'), sectionsEditor(hm, 'sections', SECTION_DEFS.home))),
+    EN(() => styleEditor(c, ['about'])),
     group('Sezione progetti',
       fRow('Riga sopra la sezione', hm.projectsRow),
       fText('Titolo gigante', hm, 'projectsHeading', { hint: 'Lascia vuoto per non mostrarlo.' }),
       fText('Testo del pulsante finale', hm, 'viewAllLabel'),
-      h('small', { style: 'color:var(--mut)' }, 'I progetti mostrati qui si scelgono spuntando “In evidenza nella home” dentro ogni progetto.')),
+      EN(() => h('small', { style: 'color:var(--mut)' }, 'I progetti mostrati qui si scelgono spuntando “In evidenza nella home” dentro ogni progetto.'))),
   ];
 }
 function formPortfolio(c) {
@@ -366,7 +382,7 @@ function formPortfolio(c) {
     group('', fText('Titolo gigante nella hero', p, 'title'),
       fImage('Immagine hero', p, 'heroImage', { nameHint: 'portfolio-hero', hint2: 'Se vuota, usa la stessa della home.' }),
       fRow('Riga sopra la griglia', p.row)),
-    styleEditor(c, ['heroTitle']),
+    EN(() => styleEditor(c, ['heroTitle'])),
   ];
 }
 function formContact(c) {
@@ -374,33 +390,33 @@ function formContact(c) {
   return [
     h('h2', {}, 'Contatti'), h('p', { class: 'sub' }, ''),
     group('', fText('Titolo', k, 'heading'), fImage('Foto ritratto', k, 'portrait', { nameHint: 'contact-portrait' }), fText('Testo alternativo della foto', k, 'portraitAlt')),
-    styleEditor(c, ['contactTitle', 'contactLinks']),
-    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: 'https://… o mailto:…' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
+    EN(() => styleEditor(c, ['contactTitle', 'contactLinks'])),
+    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: 'https://… o mailto:…' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
   ];
 }
 function formGlobal(c) {
   return [
     h('h2', {}, 'Header e footer'), h('p', { class: 'sub' }, 'Elementi che compaiono su tutte le pagine.'),
-    group('Header', fText('Nome in alto a sinistra', c.site, 'name'),
+    group('Header', fText('Nome in alto a sinistra', c.site, 'name', { tr: false }),
       h('div', { class: 'field' }, h('span', {}, 'Menu (testo · numero · link)'),
-        listEditor(c.nav, [{ key: 'label', ph: 'Testo' }, { key: 'number', ph: '01' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVA', number: '03', href: '/' }), '+ Voce di menu'))),
+        listEditor(c.nav, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'number', ph: '01' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVA', number: '03', href: '/' }), '+ Voce di menu'))),
     group('Footer',
       fText('Copyright', c.footer, 'copyright'),
       h('div', { class: 'field' }, h('span', {}, 'Link del footer'),
-        listEditor(c.footer.links, [{ key: 'label', ph: 'Testo' }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVO', href: '/' }), '+ Link')),
+        listEditor(c.footer.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: '/contact/' }], () => ({ label: 'NUOVO', href: '/' }), '+ Link')),
       fImage('Linea del percorso (opzionale)', c.footer, 'routeImage', { nameHint: 'route', hint2: 'Carica un SVG o PNG per sostituire la linea di default.' })),
-    themeEditor(c),
-    styleEditor(c, ['footerLinks']),
+    EN(() => themeEditor(c)),
+    EN(() => styleEditor(c, ['footerLinks'])),
   ];
 }
 function formSite(c) {
   const s = c.site;
   return [
     h('h2', {}, 'Sito e SEO'), h('p', { class: 'sub' }, 'Dati per Google e per le anteprime sui social.'),
-    group('Indirizzo', fText('Indirizzo del sito', s, 'url', { hint: 'Il tuo dominio completo, es. https://www.tuodominio.it (senza / finale). Serve per canonical, sitemap e anteprime social.' })),
+    group('Indirizzo', fText('Indirizzo del sito', s, 'url', { tr: false, hint: 'Il tuo dominio completo, es. https://www.tuodominio.it (senza / finale). Serve per canonical, sitemap e anteprime social.' })),
     group('Titolo e descrizione', fText('Titolo (tab del browser e Google)', s, 'title'), fText('Descrizione', s, 'description', { area: true, rows: 4, hint: 'Circa 150 caratteri.' }),
       fImage('Immagine per le anteprime social', s, 'ogImage', { nameHint: 'og-image', hint2: 'Consigliato 1200×630.' })),
-    group('Dati personali (per Google)', fText('Nome', s, 'author'), fText('Professione', s, 'jobTitle'), fText('Città', s, 'city'), fText('Lingua del sito (codice)', s, 'lang')),
+    group('Dati personali (per Google)', fText('Nome', s, 'author', { tr: false }), fText('Professione', s, 'jobTitle'), fText('Città', s, 'city')),
     group('Pagine progetto', fRow('Riga sotto la hero di ogni progetto', s.projectRow)),
   ];
 }
@@ -420,8 +436,8 @@ function formProject(c, p) {
 
   el.push(group('Dati',
     fText('Titolo', p, 'title', { onInput: () => { renderSidebar(); $('#form h2').textContent = p.title || 'Progetto'; } }),
-    h('div', { class: 'row2' }, fText('Categoria', p, 'category'), fText('Anno', p, 'year')),
-    field('Indirizzo della pagina (slug)', slugIn, 'Cambiarlo cambia l’URL del progetto.'),
+    h('div', { class: 'row2' }, fText('Categoria', p, 'category'), fText('Anno', p, 'year', { tr: false })),
+    isIT() ? null : field('Indirizzo della pagina (slug)', slugIn, 'Cambiarlo cambia l’URL del progetto.'),
     fCheck('In evidenza nella home', p, 'featured')));
 
   const cf = p.coverFocus;
@@ -434,8 +450,8 @@ function formProject(c, p) {
   el.push(group('Immagini principali',
     fImage('Copertina (miniatura in home e nella pagina progetti)', p, 'cover', { nameHint: p.slug + '-cover' }),
     fText('Testo alternativo della copertina', p, 'coverAlt'),
-    h('div', { class: 'field' }, h('span', {}, 'Punto focale del ritaglio'), rng('X', 'x'), rng('Y', 'y'),
-      h('small', {}, 'In home la copertina è ritagliata in orizzontale: sposta il punto per scegliere cosa resta visibile.')),
+    EN(() => h('div', { class: 'field' }, h('span', {}, 'Punto focale del ritaglio'), rng('X', 'x'), rng('Y', 'y'),
+      h('small', {}, 'In home la copertina è ritagliata in orizzontale: sposta il punto per scegliere cosa resta visibile.'))),
     fImage('Immagine hero della pagina (opzionale)', p, 'hero', { nameHint: p.slug + '-hero', hint2: 'Se vuota, usa la copertina.' })));
 
   el.push(group('Testo',
@@ -464,12 +480,22 @@ function formProject(c, p) {
         })()));
   };
   drawBlocks();
+  if (isIT()) {
+    // in italiano: solo i testi della galleria (blocchi di testo e descrizioni delle immagini)
+    const rows = [];
+    p.blocks.forEach((b, i) => {
+      if (b.type === 'text') rows.push(fText(`Blocco ${i + 1} · testo`, b, 'text', { area: true, rows: 4 }));
+      else (b.images || []).forEach((im, k) => rows.push(fText(`Blocco ${i + 1} · immagine ${k + 1} · testo alternativo`, im, 'alt')));
+    });
+    el.push(group('Galleria (testi)', ...rows));
+  } else {
   el.push(group('Galleria (dall’alto in basso)', h('small', { style: 'display:block;margin-bottom:10px;color:var(--mut)' }, 'Ogni blocco è una riga della pagina: 1 colonna = immagine a tutta larghezza, 2 o 3 colonne = immagini affiancate.'), blocksBox));
 
   el.push(group('Ordine delle sezioni della pagina', h('small', { style: 'display:block;margin-bottom:8px;color:var(--mut)' }, 'Sotto la hero: sposta con le frecce, togli la spunta per nascondere.'), sectionsEditor(p, 'sections', SECTION_DEFS.project)));
   el.push(styleEditor(c, ['projTitle', 'projIntro', 'projText'], 'Questi stili valgono per tutti i progetti. Lascia vuoto per usare il valore predefinito. I campi “Mobile” valgono sotto gli 810 px.'));
+  }
 
-  el.push(group('', h('button', {
+  if (!isIT()) el.push(group('', h('button', {
     class: 'btn btn--danger', type: 'button', onclick: () => {
       if (!confirm(`Eliminare il progetto “${p.title}”? Si può annullare con “Annulla” finché non pubblichi.`)) return;
       c.projects.splice(c.projects.indexOf(p), 1); S.sel = { kind: 'portfolio' }; changed({ structural: true }); renderAll();
@@ -517,18 +543,21 @@ function renderSidebar() {
   const item = (label, sel, extra = []) =>
     h('div', { class: 'sb-item' + (selIs(S.sel, sel) ? ' on' : '') },
       h('button', { class: 'go', type: 'button', onclick: () => select(sel) }, label), ...extra);
-  sb.replaceChildren(
+  const kids = [
     h('h4', {}, 'Pagine'),
     item('Home', { kind: 'home' }), item('Progetti (elenco)', { kind: 'portfolio' }), item('Contatti', { kind: 'contact' }),
     h('h4', {}, 'Progetti'),
     ...c.projects.map((p, i) =>
       item([h('span', { class: 'dot' + (p.featured ? '' : ' off'), title: p.featured ? 'In evidenza nella home' : 'Non in home' }), p.title || '(senza titolo)'], { kind: 'project', slug: p.slug }, [
-        h('button', { class: 'mv', title: 'Su', onclick: () => moveProject(i, -1) }, '↑'),
-        h('button', { class: 'mv', title: 'Giù', onclick: () => moveProject(i, 1) }, '↓'),
+        ...(isIT() ? [] : [
+          h('button', { class: 'mv', title: 'Su', onclick: () => moveProject(i, -1) }, '↑'),
+          h('button', { class: 'mv', title: 'Giù', onclick: () => moveProject(i, 1) }, '↓'),
+        ]),
       ])),
-    h('button', { class: 'sb-new', type: 'button', onclick: newProjectDialog }, '+ Nuovo progetto'),
+    isIT() ? null : h('button', { class: 'sb-new', type: 'button', onclick: newProjectDialog }, '+ Nuovo progetto'),
     h('h4', {}, 'Globale'),
-    item('Header e footer', { kind: 'footer' }), item('Sito e SEO', { kind: 'site' }));
+    item('Header e footer', { kind: 'footer' }), item('Sito e SEO', { kind: 'site' })];
+  sb.replaceChildren(...kids.filter((x) => x != null));
 }
 function moveProject(i, d) {
   const a = S.content.projects, j = i + d;
@@ -587,9 +616,24 @@ function renderForm() {
       nodes = formProject(c, p); break;
     }
   }
+  if (isIT()) nodes = [h('div', { class: 'langnote' }, h('b', {}, 'Stai modificando i testi in ITALIANO.'), ' Un campo lasciato vuoto mostra il testo inglese (riportato sotto il campo). Immagini, link, ordine e stili si cambiano in modalità EN.'), ...nodes];
+  nodes = nodes.flat().filter((n) => n != null && n !== false);
   f.replaceChildren(...nodes); f.scrollTop = top;
 }
 function renderAll() { renderSidebar(); renderForm(); refreshPreview(true); }
+function setLang(l, href) {
+  S.lang = l === 'it' ? 'it' : 'en';
+  $('#lang-en').classList.toggle('on', S.lang === 'en'); $('#lang-it').classList.toggle('on', S.lang === 'it');
+  document.body.classList.toggle('lang-it', S.lang === 'it');
+  if (href) {
+    const m = href.match(/^\/work\/projects\/([^/]+)\/$/);
+    if (href === '/') S.sel = { kind: 'home' }; else if (href === '/work/projects/') S.sel = { kind: 'portfolio' };
+    else if (href === '/contact/') S.sel = { kind: 'contact' }; else if (m) S.sel = { kind: 'project', slug: m[1] };
+    S.route = routeFor(S.sel);
+  }
+  // pagine di sola struttura (header/footer e SEO restano disponibili: hanno testi)
+  renderAll();
+}
 
 /* ============================================================
    Anteprima
@@ -614,9 +658,9 @@ function refreshPreview(resetScroll = false) {
   const fr = frame();
   try { if (!resetScroll && pvRoute === S.route && fr.contentWindow) pvScroll = fr.contentWindow.scrollY; else pvScroll = 0; } catch { pvScroll = 0; }
   pvRoute = S.route;
-  const html = renderPage(S.content, S.route, { preview: true, base: BASE, asset: (p) => BASE + p, img: resolveImg });
+  const html = renderPage(S.content, S.route, { preview: true, lang: S.lang, base: BASE, asset: (p) => BASE + p, img: resolveImg });
   fr.srcdoc = html;
-  $('#pv-route').textContent = S.route;
+  $('#pv-route').textContent = (isIT() ? '/it' : '') + S.route;
   layoutPreview();
 }
 const schedulePreview = debounce(() => refreshPreview(false), 220);
@@ -628,7 +672,12 @@ frame().addEventListener('load', () => {
     const a = e.target.closest && e.target.closest('a');
     if (!a) return;
     e.preventDefault();
-    const href = (a.getAttribute('href') || '').split('#')[0];
+    let href = (a.getAttribute('href') || '').split('#')[0];
+    const hl = a.getAttribute('hreflang'); // clic su IT / EN nel menu: cambia lingua dell'editor
+    const m0 = href.match(/^\/it(\/.*)?$/);
+    if (m0) href = m0[1] || '/';
+    const want = hl || (m0 ? 'it' : null);
+    if (want && want !== S.lang) { setLang(want, href); return; }
     if (href === '/') select({ kind: 'home' });
     else if (href === '/work/projects/') select({ kind: 'portfolio' });
     else if (href === '/contact/') select({ kind: 'contact' });
@@ -834,6 +883,8 @@ async function init() {
   }
 }
 
+$('#lang-en').addEventListener('click', () => setLang('en'));
+$('#lang-it').addEventListener('click', () => setLang('it'));
 $('#btn-undo').addEventListener('click', () => undo(-1));
 $('#btn-redo').addEventListener('click', () => undo(1));
 $('#btn-settings').addEventListener('click', settingsDialog);
