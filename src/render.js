@@ -205,7 +205,7 @@ ${footer(c, o)}
 function projectCard(p, i, o, variant) {
   const f = p.coverFocus || { x: 50, y: 50 };
   const style = `object-position:${Number(f.x ?? 50)}% ${Number(f.y ?? 50)}%`;
-  return `<a class="pcard pcard--${variant}" href="/work/projects/${esc(p.slug)}/">
+  return `<a class="pcard pcard--${variant}" style="--si:${i}" href="/work/projects/${esc(p.slug)}/">
   <div class="pimg">${pic(p.cover, p.coverAlt || p.title, o, { ph: variant === 'wide' ? '2.8/1' : '1.4/1', style })}</div>
   <div class="pcap"><span class="pc-i">(${pad2(i + 1)})</span><span class="pc-t"><b>${esc(p.title)}</b><em>${esc(p.category)}</em></span><span class="pc-y">© ${esc(p.year)}</span></div>
 </a>`;

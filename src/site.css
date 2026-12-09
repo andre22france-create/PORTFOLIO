@@ -144,11 +144,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .projects > .plist:first-child { margin-top: 5.4vw; } /* senza titolo gigante */
 .plist { display: flex; flex-direction: column; gap: 9vw; }
 .pcard { display: block; background: var(--bg-page); }
-/* le prime tre card si impilano con 40px di scarto (come su Framer) */
-.plist .pcard { position: relative; z-index: 4; }
-.plist .pcard:nth-child(1) { position: sticky; top: 50px; z-index: 1; }
-.plist .pcard:nth-child(2) { position: sticky; top: 90px; z-index: 2; }
-.plist .pcard:nth-child(3) { position: sticky; top: 130px; z-index: 3; }
+/* le card si impilano con 40px di scarto (come su Framer); l'ultima scorre sopra le altre */
+.plist .pcard { position: sticky; top: calc(50px + var(--si, 0) * 40px); z-index: calc(var(--si, 0) + 1); }
+.plist .pcard:last-child { position: relative; top: auto; }
 .pimg { overflow: hidden;  }
 .pimg img, .pimg .ph { width: 100%; height: 100%; object-fit: cover; }
 .pcard--wide .pimg { aspect-ratio: 2.82 / 1; }
