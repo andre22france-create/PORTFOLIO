@@ -80,7 +80,7 @@
         "href": "https://www.linkedin.com/in/andrea-franceschetto-761a7b425"
       },
       {
-        "label": "Curriculum",
+        "label": "CV",
         "href": "https://drive.google.com/file/d/1e7nLAiSBdof-nHzHK1qLr2tbT3TsOp0n/view?usp=drive_link"
       }
     ]
@@ -478,7 +478,9 @@
     "projTitle": {},
     "projIntro": {},
     "projText": {},
-    "footerLinks": {}
+    "footerLinks": {},
+    "contactTitle": {},
+    "contactLinks": {}
   },
   "theme": {}
 }
