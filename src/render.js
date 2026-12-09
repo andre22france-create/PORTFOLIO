@@ -259,7 +259,7 @@ function renderHome(c, path, o) {
   const h = c.home;
   const feat = (c.projects || []).filter((p) => p.featured);
   const hero = h.heroImage
-    ? `<img class="hero-img" data-ap="bg" src="${esc(o.img(h.heroImage))}" alt="" fetchpriority="high">`
+    ? `<img class="hero-img" src="${esc(o.img(h.heroImage))}" alt="" fetchpriority="high">`
     : '';
   const about = (h.aboutText || '').split(/\n/).map((t) => esc(t)).join('<br>');
   const aboutHtml = `${row(h.aboutRow)}
@@ -301,7 +301,7 @@ ${sectionList(h.sections, SECTION_DEFS.home).filter((x) => x.show).map((x) => (x
 function renderPortfolio(c, path, o) {
   const p = c.portfolio;
   const heroSrc = p.heroImage || c.home.heroImage;
-  const hero = heroSrc ? `<img class="hero-img" data-ap="bg" src="${esc(o.img(heroSrc))}" alt="" fetchpriority="high">` : '';
+  const hero = heroSrc ? `<img class="hero-img" src="${esc(o.img(heroSrc))}" alt="" fetchpriority="high">` : '';
   const main = `
 <section class="hero hero--page" data-theme="blue">
   ${hero}
@@ -338,7 +338,7 @@ function renderBlocks(p, o) {
 function renderProject(c, path, o, p) {
   const heroSrc = p.hero || p.cover;
   const hero = heroSrc
-    ? `<img class="hero-img hero-img--cover" data-ap="pbg" src="${esc(o.img(heroSrc))}" alt="" fetchpriority="high">`
+    ? `<img class="hero-img hero-img--cover" src="${esc(o.img(heroSrc))}" alt="" fetchpriority="high">`
     : '';
   const parts = {
     intro: `<section class="pintro"><p>${nl2br(p.intro)}</p></section>`,
@@ -371,7 +371,7 @@ function renderContact(c, path, o) {
   const main = `
 <section class="contact" data-theme="blue">
   ${header(c, path, o)}
-  <figure class="portrait portrait--contact" data-ap="cimg">${pic(k.portrait, k.portraitAlt, o, { ph: '3/4', phClass: 'ph--blue' })}</figure>
+  <figure class="portrait portrait--contact">${pic(k.portrait, k.portraitAlt, o, { ph: '3/4', phClass: 'ph--blue' })}</figure>
   <h1 class="contact-h" data-ap="ctitle">${esc(k.heading)}</h1>
   <div class="contact-r contact-r--idx">
     <ul>${links}</ul>
