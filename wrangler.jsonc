@@ -1,8 +1,12 @@
 {
   "name": "portfolio",
+  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // il Worker parte solo per le pagine (serve alla scelta della lingua); immagini, font, css, /admin/ restano servite direttamente
+    "run_worker_first": ["/", "/contact/", "/work/*", "/it", "/it/*"]
   }
 }

@@ -176,3 +176,10 @@
     io.observe(ip);
   }
 })();
+
+// Selettore lingua: ricorda la scelta (cookie "lang") così la scelta automatica per nazione non la scavalca più.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('.hdr-lang a[hreflang]');
+  if (!a || document.body.classList.contains('is-preview')) return;
+  try { document.cookie = 'lang=' + a.getAttribute('hreflang') + '; path=/; max-age=31536000; SameSite=Lax'; } catch (err) {}
+});
