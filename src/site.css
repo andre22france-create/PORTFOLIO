@@ -235,7 +235,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .contact-r--idx, .contact-r--idx ul { display: contents; }
 .contact-r--idx li { position: relative; margin: 0; font-size: 16px; line-height: 20.2px; white-space: nowrap; justify-self: start; }
 .contact-r--idx .ix { display: none; }
-.contact-r--idx .ar { position: absolute; right: 100%; margin-right: .4em; }
+.contact-r--idx .ar { display: none; }
+/* indicatore: rettangolo pieno (come nel progetto), a sinistra del testo e centrato sulla riga */
+.contact-r--idx li::before { content: ''; position: absolute; right: 100%; margin-right: .55em; top: 50%; width: .5em; height: .72em; transform: translateY(-50%); background: currentColor; }
 .contact-r--idx a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (min-width: 810px) {
   .contact { --cg: .65vw; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--cg); grid-template-rows: repeat(5, calc((30vw - 4 * var(--cg)) / 5)); row-gap: var(--cg); align-items: start; }
