@@ -383,7 +383,7 @@ function renderContact(c, path, o) {
 }
 
 function render404(c, o) {
-  const main = `<section class="contact" data-theme="blue">${header(c, '/404', o)}<div class="contact-r" style="grid-column:1/-1"><h1>PAGE NOT FOUND<br>PAGINA NON TROVATA</h1><ul><li><a href="/"><span class="ar">→</span>Back to home</a></li><li><a href="/it/"><span class="ar">→</span>Torna alla home</a></li></ul></div></section>`;
+  const main = `<section class="contact contact--404" data-theme="blue">${header(c, '/404', o)}<div class="contact-r" style="grid-column:1/-1"><h1>PAGE NOT FOUND<br>PAGINA NON TROVATA</h1><ul><li><a href="/"><span class="ar">→</span>Back to home</a></li><li><a href="/it/"><span class="ar">→</span>Torna alla home</a></li></ul></div></section>`;
   return layout(c, '/404', o, { title: `Not found — ${c.site.author}`, description: c.site.description, bodyClass: 'page-contact', main });
 }
 
