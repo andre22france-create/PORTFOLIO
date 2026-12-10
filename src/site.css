@@ -291,7 +291,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 [data-ap="rowr"] { animation: ap-y-10 1.28s var(--spring) .5s both; }
 [data-ap="work"] { animation: ap-y-20o .7s var(--ease-a) 0s both; }
 [data-ap="ptitle2"] { animation: ap-y-70c 1.28s var(--spring) .1s both; }
-[data-ap="ctitle"] { animation: ap-y-20 1.28s var(--spring) .1s both; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ap] { animation: none !important; }

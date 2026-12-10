@@ -372,7 +372,7 @@ function renderContact(c, path, o) {
 <section class="contact" data-theme="blue">
   ${header(c, path, o)}
   <figure class="portrait portrait--contact">${pic(k.portrait, k.portraitAlt, o, { ph: '3/4', phClass: 'ph--blue' })}</figure>
-  <h1 class="contact-h" data-ap="ctitle">${esc(k.heading)}</h1>
+  <h1 class="contact-h">${esc(k.heading)}</h1>
   <div class="contact-r contact-r--idx">
     <ul>${links}</ul>
   </div>
