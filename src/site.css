@@ -238,6 +238,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .contact-r--idx .ar { display: none; }
 /* indicatore: rettangolo pieno (come nel progetto), a sinistra del testo e centrato sulla riga */
 .contact-h::before, .contact-r--idx li::before { content: ''; position: absolute; right: 100%; margin-right: .55em; top: 50%; width: .5em; height: .72em; transform: translateY(-50%); background: currentColor; }
+/* i rettangoli lampeggiano come un cursore; sull'hover della voce si fermano (pieni) */
+@keyframes blink-cursor { 0%, 49.99% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.contact-h::before, .contact-r--idx li::before { animation: blink-cursor 1.1s steps(1, end) infinite; }
+.contact-h:hover::before, .contact-r--idx li:hover::before { animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .contact-h::before, .contact-r--idx li::before { animation: none; } }
 .contact-r--idx a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (min-width: 810px) {
   .contact { --cg: .65vw; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--cg); grid-template-rows: repeat(5, calc((30vw - 4 * var(--cg)) / 5)); row-gap: var(--cg); align-items: start; }
