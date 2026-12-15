@@ -95,11 +95,16 @@
       {
         "label": "CV",
         "href": "/cv/Andrea-Franceschetto-CV.pdf",
-        "preview": "cv/anteprima.jpg"
+        "preview": "cv/anteprima.jpg",
+        "cv": true
       }
     ],
     "heading_it": "CONTATTAMI:",
-    "portraitAlt_it": "Ritratto di Andrea Franceschetto"
+    "portraitAlt_it": "Ritratto di Andrea Franceschetto",
+    "cv": {
+      "file": "cv/Andrea-Franceschetto-CV.pdf",
+      "preview": "cv/anteprima.jpg"
+    }
   },
   "footer": {
     "wordmark": "",

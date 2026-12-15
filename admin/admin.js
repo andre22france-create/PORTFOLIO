@@ -253,6 +253,77 @@ function imgSlot(obj, key, { hint, nameHint, onChange } = {}) {
   draw();
   return wrap;
 }
+/* ---- Curriculum: PDF caricabile dall'editor + anteprima (creata in automatico dalla prima pagina) ---- */
+const CV_FILE = 'cv/Andrea-Franceschetto-CV.pdf', CV_PREVIEW = 'cv/anteprima.jpg';
+const cvPaths = (c) => [c.contact?.cv?.file, c.contact?.cv?.preview].filter(Boolean);
+const referencedPaths = () => new Set([...collectImages(S.content), ...cvPaths(S.content)]);
+function syncCvLinks(k) { // le voci di Contatti marcate "cv" puntano sempre al PDF e alla sua anteprima
+  let any = false;
+  for (const l of k.links) if (l.cv) { l.href = k.cv.file || ''; l.preview = k.cv.preview || ''; any = true; }
+  if (!any && k.cv.file) k.links.push({ label: 'CV', href: k.cv.file, preview: k.cv.preview || '', cv: true });
+}
+let pdfjsP = null;
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  const V = '3.11.174', B = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${V}/`;
+  return (pdfjsP ||= new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = B + 'pdf.min.js';
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = B + 'pdf.worker.min.js'; res(window.pdfjsLib); };
+    sc.onerror = () => { pdfjsP = null; rej(new Error('lettore PDF non raggiungibile')); };
+    document.head.append(sc);
+  }));
+}
+async function pdfFirstPage(file) { // prima pagina → JPEG largo ~1000 px
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const page = await doc.getPage(1);
+  const vp = page.getViewport({ scale: 1000 / page.getViewport({ scale: 1 }).width });
+  const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.88));
+  if (!blob) throw new Error('anteprima non creata');
+  return { blob, w: cv.width, h: cv.height };
+}
+function putPending(path, blob, w = 0, h2 = 0) {
+  S.pending.set(path, blob); S.urls.set(path, URL.createObjectURL(blob)); S.meta.set(path, { w, h: h2, size: blob.size }); idb.set('img:' + path, blob);
+}
+function cvEditor(k) {
+  const cv = (k.cv ||= {});
+  const wrap = h('div');
+  const input = h('input', { type: 'file', accept: 'application/pdf,.pdf', hidden: true });
+  const take = async (file) => {
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { toast('Scegli un file PDF.', true); return; }
+    if (file.size > 20e6) { toast('Il PDF pesa più di 20 MB: comprimilo prima di caricarlo.', true); return; }
+    const t0 = h('div', { class: 'toast' }, `Preparo ${file.name}…`); $('#toasts').append(t0);
+    putPending(CV_FILE, file); cv.file = CV_FILE;
+    try { const r = await pdfFirstPage(file); putPending(CV_PREVIEW, r.blob, r.w, r.h); cv.preview = CV_PREVIEW; }
+    catch (e) { toast('Anteprima automatica non riuscita (' + (e.message || 'errore') + '): scegli tu un’immagine nel campo Anteprima.', true, 8000); }
+    t0.remove(); syncCvLinks(k); changed({ structural: true }); draw();
+  };
+  input.addEventListener('change', () => { take(input.files[0]); input.value = ''; });
+  const draw = () => {
+    const f = cv.file, m = S.meta.get(f), isNew = f && S.pending.has(f);
+    wrap.replaceChildren(
+      h('div', { class: 'slot' },
+        h('div', { class: 'th', style: cv.preview ? `background-image:url("${resolveImg(cv.preview)}");background-size:contain` : '' }, cv.preview ? '' : 'PDF'),
+        h('div', { class: 'info' },
+          h('div', { class: 'nm' }, f ? baseName(f) + (m ? ' · ' + fmtSize(m.size) : '') : 'Nessun PDF: trascina qui un file o scegli'),
+          h('div', { class: 'btns' },
+            h('button', { class: 'btn btn--sm', type: 'button', onclick: () => input.click() }, f ? 'Sostituisci PDF…' : 'Scegli PDF…'),
+            f && !isNew ? h('a', { class: 'btn btn--sm', href: BASE + f, target: '_blank', rel: 'noopener' }, 'Apri') : null,
+            isNew ? h('span', { class: 'new' }, 'nuovo, da pubblicare') : null)),
+        input),
+      h('div', { class: 'field' }, h('span', {}, 'Anteprima (compare al passaggio del mouse su “CV”)'),
+        imgSlot(cv, 'preview', { hint: 'Creata in automatico dal PDF; puoi scegliere un’altra immagine', nameHint: 'cv-anteprima', onChange: () => { syncCvLinks(k); draw(); } })),
+      h('small', { style: 'display:block;color:var(--mut);margin-top:6px' }, 'Il PDF si apre in una nuova scheda e non viene indicizzato da Google. Il nome pubblico resta Andrea-Franceschetto-CV.pdf.'));
+  };
+  wrap.addEventListener('dragover', (e) => { e.preventDefault(); });
+  wrap.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f && /pdf/i.test(f.type + f.name)) { e.preventDefault(); take(f); } });
+  draw();
+  return wrap;
+}
 const fImage = (label, obj, key, opts) => isIT() ? null : h('div', { class: 'field' }, h('span', {}, label), imgSlot(obj, key, opts), opts?.hint2 ? h('small', {}, opts.hint2) : null);
 
 function listEditor(arr, cols, mkNew, addLabel) {
@@ -391,7 +462,8 @@ function formContact(c) {
     h('h2', {}, 'Contatti'), h('p', { class: 'sub' }, ''),
     group('', fText('Titolo', k, 'heading'), fImage('Foto ritratto', k, 'portrait', { nameHint: 'contact-portrait' }), fText('Testo alternativo della foto', k, 'portraitAlt')),
     EN(() => styleEditor(c, ['contactTitle', 'contactLinks'])),
-    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: 'https://… o mailto:…' }, { key: 'preview', ph: 'Anteprima al passaggio del mouse (opzionale), es. cv/anteprima.jpg' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
+    EN(() => group('Curriculum (PDF)', cvEditor(k))),
+    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: 'https://… o mailto:…' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
   ];
 }
 function formGlobal(c) {
@@ -774,7 +846,7 @@ function settingsDialog() {
 async function publishFlow() {
   const cfg = getCfg();
   if (!cfg || S.source !== 'github') { settingsDialog(); return; }
-  const referenced = collectImages(S.content);
+  const referenced = referencedPaths();
   const toUpload = [...S.pending.keys()].filter((p) => referenced.has(p));
   const log = h('div', { class: 'log' });
   const line = (m, cls) => { log.append(h('div', { class: cls || '' }, m)); log.scrollTop = log.scrollHeight; };
@@ -829,7 +901,7 @@ async function publishFlow() {
    Stato, banner, barra superiore
    ============================================================ */
 function updateStatus() {
-  const chip = $('#status'), n = [...S.pending.keys()].filter((p) => collectImages(S.content).has(p)).length;
+  const chip = $('#status'), n = [...S.pending.keys()].filter((p) => referencedPaths().has(p)).length;
   if (S.source !== 'github') { chip.className = 'chip warn'; chip.textContent = 'Non collegato a GitHub'; }
   else if (S.dirty) { chip.className = 'chip warn'; chip.textContent = 'Modifiche non pubblicate' + (n ? ` · ${n} immagini` : ''); }
   else { chip.className = 'chip ok'; chip.textContent = 'Tutto pubblicato'; }
