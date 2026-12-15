@@ -262,7 +262,7 @@ function listEditor(arr, cols, mkNew, addLabel) {
     box.replaceChildren(
       ...arr.map((it, i) =>
         h('div', { class: 'item' },
-          h('div', { class: 'mini c' + cs.length }, ...cs.map((c) => {
+          h('div', { class: 'mini c' + cs.length + (cols.some((c) => c.key === 'number') ? '' : ' eq') }, ...cs.map((c) => {
             const k = isIT() ? c.key + '_it' : c.key;
             const inp = h('input', { type: 'text', value: it[k] ?? '', placeholder: isIT() ? (it[c.key] ?? '') : (c.ph || '') });
             inp.addEventListener('input', () => { it[k] = inp.value; changed(); });
@@ -391,7 +391,7 @@ function formContact(c) {
     h('h2', {}, 'Contatti'), h('p', { class: 'sub' }, ''),
     group('', fText('Titolo', k, 'heading'), fImage('Foto ritratto', k, 'portrait', { nameHint: 'contact-portrait' }), fText('Testo alternativo della foto', k, 'portraitAlt')),
     EN(() => styleEditor(c, ['contactTitle', 'contactLinks'])),
-    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: 'https://… o mailto:…' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
+    group('Link', listEditor(k.links, [{ key: 'label', ph: 'Testo', tr: true }, { key: 'href', ph: 'https://… o mailto:…' }, { key: 'preview', ph: 'Anteprima al passaggio del mouse (opzionale), es. cv/anteprima.jpg' }], () => ({ label: 'Nuovo link', href: 'https://' }), '+ Aggiungi link')),
   ];
 }
 function formGlobal(c) {

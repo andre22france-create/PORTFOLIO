@@ -349,3 +349,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 html.smooth { scroll-behavior: auto !important; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* curriculum: anteprima della prima pagina al passaggio del mouse (solo desktop con mouse); nessuna animazione */
+.contact-r--idx .thumb { display: none; }
+@media (min-width: 810px) and (hover: hover) {
+  .contact-r--idx .thumb { display: block; position: absolute; left: calc(100% + 2.2vw); top: 50%; width: 15vw; transform: translateY(-50%); z-index: 5; pointer-events: none; visibility: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); background: #fff; line-height: 0; }
+  .contact-r--idx .thumb img { display: block; width: 100%; height: auto; }
+  .contact-r--idx li:hover .thumb { visibility: visible; }
+}

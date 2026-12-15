@@ -127,6 +127,7 @@ export function localize(c, lang) {
 const mkHref = (lang) => (h) => {
   h = String(h ?? '');
   if (lang !== 'it' || !h.startsWith('/') || h.startsWith('//') || h === '/it' || h.startsWith('/it/')) return h;
+  if (/\.[a-z0-9]{2,5}($|[?#])/i.test(h)) return h; // file (PDF, immagini…): stesso indirizzo in tutte le lingue
   return '/it' + h;
 };
 
@@ -151,7 +152,7 @@ function norm(o = {}) {
 }
 
 const isExternal = (h) => /^https?:\/\//i.test(h || '');
-const linkAttrs = (h) => (isExternal(h) ? ' target="_blank" rel="noopener"' : '');
+const linkAttrs = (h) => (isExternal(h) || /\.pdf($|[?#])/i.test(String(h)) ? ' target="_blank" rel="noopener"' : ''); // i PDF si aprono in una nuova scheda
 
 function pic(src, alt, o, { ph = '16/9', style = '', eager = false, phClass = '' } = {}) {
   if (!src) return `<div class="ph ${phClass}" style="aspect-ratio:${ph}"><span>${esc(o.t.imgToAdd)}</span></div>`;
@@ -366,7 +367,7 @@ ${sectionList(p.sections, SECTION_DEFS.project).filter((x) => x.show).map((x) =>
 function renderContact(c, path, o) {
   const k = c.contact;
   const links = (k.links || [])
-    .map((l, i) => `<li><span class="ix">(${String.fromCharCode(65 + (i % 26))})</span><a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a></li>`)
+    .map((l, i) => `<li><span class="ix">(${String.fromCharCode(65 + (i % 26))})</span><a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a>${l.preview ? `<span class="thumb" aria-hidden="true"><img src="${esc(o.asset(l.preview))}" alt="" decoding="async"></span>` : ''}</li>`)
     .join('');
   const main = `
 <section class="contact" data-theme="blue">

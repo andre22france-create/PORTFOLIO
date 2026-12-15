@@ -29,6 +29,7 @@ copyDir(rd('fonts'), path.join(dist, 'fonts'));
 copyDir(rd('favicon'), path.join(dist, 'favicon'));
 fs.copyFileSync(rd('favicon/favicon.ico'), path.join(dist, 'favicon.ico')); // Google cerca /favicon.ico di default
 copyDir(rd('images'), path.join(dist, 'images'));
+copyDir(rd('cv'), path.join(dist, 'cv')); // curriculum (PDF + anteprima)
 copyDir(rd('admin'), path.join(dist, 'admin'));
 fs.mkdirSync(path.join(dist, 'content'), { recursive: true });
 fs.copyFileSync(rd('content/content.json'), path.join(dist, 'content/content.json'));
@@ -78,7 +79,7 @@ if (base) {
 }
 // vecchi indirizzi /work/portfolio/... → /work/projects/...
 fs.writeFileSync(path.join(dist, '_redirects'), '/work/portfolio /work/projects/ 301\n/work/portfolio/ /work/projects/ 301\n/work/portfolio/* /work/projects/:splat 301\n/it/work/portfolio /it/work/projects/ 301\n/it/work/portfolio/ /it/work/projects/ 301\n/it/work/portfolio/* /it/work/projects/:splat 301\n');
-fs.writeFileSync(path.join(dist, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n/content/*\n  Cache-Control: no-store\n/images/*\n  Cache-Control: public, max-age=86400\n/fonts/*\n  Cache-Control: public, max-age=31536000\n/favicon/*\n  Cache-Control: public, max-age=86400\n`);
+fs.writeFileSync(path.join(dist, '_headers'), `/admin/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n/cv/*\n  X-Robots-Tag: noindex, noarchive\n  Cache-Control: public, max-age=3600\n/content/*\n  Cache-Control: no-store\n/images/*\n  Cache-Control: public, max-age=86400\n/fonts/*\n  Cache-Control: public, max-age=31536000\n/favicon/*\n  Cache-Control: public, max-age=86400\n`);
 
 console.log(`Build ok: ${routes.length * LANGS.length} pagine (${LANGS.join(' + ')}) → dist/`);
 console.log(`Immagini ancora da inserire: ${empty}`);
