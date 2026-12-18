@@ -367,7 +367,7 @@ ${sectionList(p.sections, SECTION_DEFS.project).filter((x) => x.show).map((x) =>
 function renderContact(c, path, o) {
   const k = c.contact;
   const links = (k.links || [])
-    .map((l, i) => `<li><span class="ix">(${String.fromCharCode(65 + (i % 26))})</span><a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a>${l.preview ? `<span class="thumb" aria-hidden="true"><img src="${esc(o.asset(l.preview))}" alt="" decoding="async"></span>` : ''}</li>`)
+    .map((l, i) => `<li><span class="ix">(${String.fromCharCode(65 + (i % 26))})</span><a href="${esc(o.href(l.href))}"${linkAttrs(l.href)}><span class="ar">→</span>${esc(l.label)}</a>${/\.pdf($|[?#])/i.test(String(l.href)) ? `<a class="dl" href="${esc(o.href(l.href))}" download aria-label="Download PDF">PDF ↓</a>` : ''}${l.preview ? `<span class="thumb" aria-hidden="true"><img src="${esc(o.asset(l.preview))}" alt="" decoding="async"></span>` : ''}</li>`)
     .join('');
   const main = `
 <section class="contact" data-theme="blue">

@@ -352,6 +352,8 @@ html.smooth { scroll-behavior: auto !important; }
 
 /* curriculum: anteprima della prima pagina al passaggio del mouse (solo desktop con mouse); nessuna animazione */
 .contact-r--idx .thumb { display: none; }
+.contact-r--idx .dl { display: none; margin-left: .8em; font-size: .72em; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 809.98px), (hover: none) { .contact-r--idx .dl { display: inline-block; } }
 @media (min-width: 810px) and (hover: hover) {
   .contact-r--idx .thumb { display: block; position: absolute; left: calc(100% + 2.2vw); top: 50%; width: 15vw; transform: translateY(-50%); z-index: 5; pointer-events: none; visibility: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); background: #fff; line-height: 0; }
   .contact-r--idx .thumb img { display: block; width: 100%; height: auto; }
